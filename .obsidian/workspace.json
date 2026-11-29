@@ -8,16 +8,16 @@
         "type": "tabs",
         "children": [
           {
-            "id": "427aa469856b6790",
+            "id": "d8c35b24f17942c7",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
                 "file": "LLM/2-Source/8-Agent/RAG/RAG.canvas",
                 "viewState": {
-                  "x": 202.8334791727586,
-                  "y": 367.89501836256943,
-                  "zoom": -0.333333333333333
+                  "x": 3822.8937871126855,
+                  "y": 3205.448656337653,
+                  "zoom": -0.2101969663898568
                 }
               },
               "icon": "lucide-layout-dashboard",
@@ -25,38 +25,19 @@
             }
           },
           {
-            "id": "d8c35b24f17942c7",
-            "type": "leaf",
-            "state": {
-              "type": "canvas",
-              "state": {
-                "file": "LLM/2-Source/8-Agent/Agent.canvas",
-                "viewState": {
-                  "x": 1330.610938449715,
-                  "y": 2409.3891813310584,
-                  "zoom": -4
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "Agent"
-            }
-          },
-          {
             "id": "188d450440138acc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "简历.md",
-                "mode": "source",
-                "source": false
+                "file": "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf"
               },
-              "icon": "lucide-file",
-              "title": "简历"
+              "icon": "lucide-file-text",
+              "title": "agentic-ai-guide-zh-v1.1.0"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -90,7 +71,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "BF",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -211,7 +192,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "LLM/2-Source/8-Deep Learning/Deep Learning.canvas"
+                "file": "LLM/Skill.md"
               },
               "icon": "lucide-info",
               "title": "笔记属性"
@@ -238,26 +219,35 @@
   },
   "active": "188d450440138acc",
   "lastOpenFiles": [
+    "LLM/4-Book/神经网络与深度学习 (邱锡鹏) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "LLM/4-Book/人工智能 一种现代的方法 (罗素 诺维格) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "面试技巧.md",
+    "LLM/Skill.md",
+    "Life.md",
+    "LLM/2-Source/4-MySQL/1-Database Theory and MySQL Basics.md",
+    "LLM/2-Source/4-MySQL/2-SQL Practical Application and Advanced Topics.md",
+    "LLM/2-Source/4-MySQL/MySQL Mind.canvas",
     "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
-    "LLM/2-Source/8-Agent/Agent.canvas",
     "LLM/2-Source/8-Agent/RAG/RAG.canvas",
-    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
+    "LLM/2-Source/8-Agent/Agent_learn/智能体评估基础.md",
     "AI使用法则.md",
+    "image/Pasted image 20261128211020.png",
+    "LLM/2-Source/8-Agent/Agent.canvas",
+    "Article/告别 Agent 研发失控：vibe-workflow 实战指南.md",
+    "LLM/2-Source/8-Agent/Agent_learn/1-Agent = LLM + Harness.md",
+    "AI编程规范.md",
+    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
+    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
+    "简历.md",
     "image/Pasted image 20261127160449.png",
     "image/Pasted image 20261127160419.png",
-    "简历.md",
     "image/Pasted image 20261127112353.png",
     "image/Pasted image 20261127112248.png",
     "image/Pasted image 20261127112201.png",
     "image/Pasted image 20261127112125.png",
     "image/Pasted image 20261127112037.png",
-    "AI编程规范.md",
-    "面试技巧.md",
-    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
-    "LLM/2-Source/8-Agent/Agent_learn/智能体评估基础.md",
     "image/Pasted image 20261126152424.png",
     "image/Pasted image 20261126115449.png",
-    "image/Pasted image 20261126102151.jpg",
     "LLM/2-Source/8-Agent/智能旅行助手.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
     "LLM/2-Source/8-Agent/Agent_learn/构建自定义MCP服务器.md",
@@ -277,21 +267,13 @@
     "LLM/1-Plan and Outline/AI大模型开发7.5课程大纲.pdf",
     "LLM/1-Plan and Outline/AI 大模型应用开发学习路线 _ 25 年最新零基础到精通一条龙（万人收藏⭐️）.pdf",
     "LLM/2-Source/8-Agent/Agent_learn/3-Tool Use.md",
-    "LLM/2-Source/8-Agent/Agent_learn/2-流式输出与渲染.md",
-    "LLM/2-Source/7-Deep Learning/4-Transformer/2-手搓 Mini Transformer前需要了解的编码器和解码器.md",
-    "LLM/2-Source/7-Deep Learning/3-RNN/1-RNN：模型开始理解自然语言序列.md",
     "LLM/2-Source/8-Agent/WorkFlow.canvas",
     "LLM/2-Source/8-Agent/Agent_learn",
-    "LLM/2-Source/8-Agent/Thinking.md",
-    "LLM/2-Source/8-Agent/Agent_learn/Plan and Reflection.md",
-    "LLM/2-Source/8-Agent/Agent_learn/1-Agent = LLM + Harness.md",
-    "LLM/2-Source/7-Deep Learning/OpenCV.canvas",
     "LLM/5-Guide/transformers-docs-zh.pdf",
     "LLM/2-Source/7-Deep Learning/Deep Learning.canvas.transforms.new",
     "LLM/6-interview/项目与综合面试",
     "LLM/6-interview/算法与编程题",
     "LLM/6-interview/软件工程基础",
-    "LLM/6-interview/模型训练与对齐",
-    "LLM/6-interview/AI应用工程与治理"
+    "LLM/6-interview/模型训练与对齐"
   ]
 }

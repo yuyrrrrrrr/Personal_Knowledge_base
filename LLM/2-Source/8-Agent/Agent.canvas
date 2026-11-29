@@ -1,5 +1,6 @@
 {
 	"nodes":[
+		{"id":"8ed0c1b691012fd2","x":2353,"y":-2378,"width":260,"height":60,"type":"text","text":""},
 		{"id":"2b70e8b62df7c921","type":"text","text":"AI Agent 应用开发学习路线\nby 程序员鱼皮","x":0,"y":196,"width":250,"height":68,"color":"1"},
 		{"id":"320d3c5618788779","type":"text","text":"Agent 应用场景","x":1780,"y":575,"width":250,"height":60,"color":"2"},
 		{"id":"bc478366c039795e","type":"text","text":"阶段 2：Agent 基础概念","x":640,"y":931,"width":250,"height":60,"color":"2"},
@@ -159,17 +160,6 @@
 		{"id":"95704090f5d8bd6e","type":"file","file":"image/Pasted image 20261110095138.png","x":1335,"y":161,"width":400,"height":69,"color":"2"},
 		{"id":"dcb7ec6936e3e33f","type":"file","file":"image/Pasted image 20261110095200.png","x":2180,"y":421,"width":400,"height":122,"color":"2"},
 		{
-			"id":"d36c7fb3104df4c9",
-			"type":"text",
-			"text":"这是循环的起点。智能体通过其传感器（例如，API 的监听端口、用户输入接口）接收来自环境的输入信息。这些信息，即**观察 (Observation)**，既可以是用户的初始指令，也可以是上一步行动所导致的环境状态变化反馈。",
-			"styleAttributes":{},
-			"x":2660,
-			"y":-12,
-			"width":280,
-			"height":125,
-			"color":"2"
-		},
-		{
 			"id":"07f16486df4dfdfa",
 			"type":"text",
 			"text":"接收到观察信息后，智能体进入其核心决策阶段。对于 LLM 智能体而言，这通常是由大语言模型驱动的内部推理过程。如图所示，“思考”阶段可进一步细分为两个关键环节：\n\n- **规划 (Planning)**：智能体基于当前的观察和其内部记忆，更新对任务和环境的理解，并制定或调整一个行动计划。这可能涉及将复杂目标分解为一系列更具体的子任务。\n- **工具选择 (Tool Selection)**：根据当前计划，智能体从其可用的工具库中，选择最适合执行下一步骤的工具，并确定调用该工具所需的具体参数。",
@@ -186,9 +176,9 @@
 			"text":"决策完成后，智能体通过其执行器（Actuators）执行具体的行动。这通常表现为调用一个选定的工具（如代码解释器、搜索引擎 API），从而对环境施加影响，意图改变环境的状态。",
 			"styleAttributes":{},
 			"x":2660,
-			"y":300,
+			"y":280,
 			"width":260,
-			"height":60,
+			"height":100,
 			"color":"2"
 		},
 		{
@@ -1493,20 +1483,9 @@
 			"text":"浏览器原生接收SSE, 并还原完整事件.\n只支持GET, 不能提交 POST请求体, 也没有设置任意自定义请求头的接口.",
 			"styleAttributes":{},
 			"x":2660,
-			"y":-460,
+			"y":-533,
 			"width":260,
-			"height":60,
-			"color":"1"
-		},
-		{
-			"id":"bc9528c49d9a8069",
-			"type":"text",
-			"text":"通过 POST 提交模型参数和对话历史, 同时持续读取响应体.\n请求能力更完整, SSE的事件边界需要自行解析.",
-			"styleAttributes":{},
-			"x":2640,
-			"y":-300,
-			"width":260,
-			"height":60,
+			"height":143,
 			"color":"1"
 		},
 		{
@@ -2794,17 +2773,6 @@
 			"color":"2"
 		},
 		{
-			"id":"b83f04fd704279c2",
-			"type":"text",
-			"text":"A2A（Agent-to-Agent Protocol）协议由 Google 团队提出，其核心设计理念是**实现智能体之间的点对点通信**。",
-			"styleAttributes":{},
-			"x":2095,
-			"y":2246,
-			"width":305,
-			"height":108,
-			"color":"2"
-		},
-		{
 			"id":"ae063a653847cbd6",
 			"type":"text",
 			"text":"A2A (Google 25年)[A2A协议实战](A2A协议实战.md)",
@@ -3456,6 +3424,39 @@
 			"y":5240,
 			"width":260,
 			"height":60
+		},
+		{
+			"id":"b83f04fd704279c2",
+			"type":"text",
+			"text":"A2A（Agent-to-Agent Protocol）协议由 Google 团队提出，其核心设计理念是**实现智能体之间的点对点通信**。",
+			"styleAttributes":{},
+			"x":2150,
+			"y":2260,
+			"width":305,
+			"height":108,
+			"color":"2"
+		},
+		{
+			"id":"bc9528c49d9a8069",
+			"type":"text",
+			"text":"通过 POST 提交模型参数和对话历史, 同时持续读取响应体.\n请求能力更完整, SSE的事件边界需要自行解析.",
+			"styleAttributes":{},
+			"x":2640,
+			"y":-351,
+			"width":260,
+			"height":140,
+			"color":"1"
+		},
+		{
+			"id":"d36c7fb3104df4c9",
+			"type":"text",
+			"text":"这是循环的起点。智能体通过其传感器（例如，API 的监听端口、用户输入接口）接收来自环境的输入信息。这些信息，即**观察 (Observation)**，既可以是用户的初始指令，也可以是上一步行动所导致的环境状态变化反馈。",
+			"styleAttributes":{},
+			"x":2640,
+			"y":-38,
+			"width":400,
+			"height":153,
+			"color":"2"
 		}
 	],
 	"edges":[
@@ -4929,6 +4930,7 @@
 			"id":"3f594493bff4e4de",
 			"styleAttributes":{},
 			"toFloating":false,
+			"fromFloating":false,
 			"fromNode":"9d3047a1c702d7d3",
 			"fromSide":"right",
 			"toNode":"18146e4e7ab58f8f",

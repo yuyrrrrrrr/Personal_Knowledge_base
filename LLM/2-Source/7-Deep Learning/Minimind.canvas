@@ -3599,6 +3599,76 @@
 			"y":2970,
 			"width":560,
 			"height":379
+		},
+		{
+			"id":"ed2322e2737d8819",
+			"type":"text",
+			"text":"基准测试",
+			"styleAttributes":{},
+			"x":-340,
+			"y":3560,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"0000b483b2d3e1d4",
+			"type":"text",
+			"text":"Benchmark",
+			"styleAttributes":{},
+			"x":-700,
+			"y":3560,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"c28fa253b236e576",
+			"type":"text",
+			"text":"顶级推理\nGPQA\nGraduate-Level Google-Proof Q&A\n研究生级",
+			"styleAttributes":{},
+			"x":-1060,
+			"y":3580,
+			"width":260,
+			"height":140
+		},
+		{
+			"id":"8db3bd0a42c8a2e3",
+			"type":"text",
+			"text":"代码能力\nHumanEval\nSWE-bench",
+			"styleAttributes":{},
+			"x":-1060,
+			"y":3800,
+			"width":260,
+			"height":100
+		},
+		{
+			"id":"9439f04bf705e887",
+			"type":"text",
+			"text":"MMLU\n57学科综合知识\nMassive Multitask Language Understanding",
+			"styleAttributes":{},
+			"x":-1060,
+			"y":3355,
+			"width":260,
+			"height":120
+		},
+		{
+			"id":"38d02fb99b2032f0",
+			"type":"text",
+			"text":"中文能力\nC-Eval52学科",
+			"styleAttributes":{},
+			"x":-1060,
+			"y":4120,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"b6e82a62329bee20",
+			"type":"text",
+			"text":"数学推理\nMATH/AIME",
+			"styleAttributes":{},
+			"x":-1060,
+			"y":4000,
+			"width":260,
+			"height":60
 		}
 	],
 	"edges":[
@@ -6567,6 +6637,51 @@
 			"fromNode":"ad5920cd3064419c",
 			"fromSide":"left",
 			"toNode":"e2ea092f8e78a91d",
+			"toSide":"right"
+		},
+		{
+			"id":"04f02244fdb72097",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"0000b483b2d3e1d4",
+			"fromSide":"right",
+			"toNode":"ed2322e2737d8819",
+			"toSide":"left"
+		},
+		{
+			"id":"38d40e400e50f54a",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"0000b483b2d3e1d4",
+			"fromSide":"left",
+			"toNode":"9439f04bf705e887",
+			"toSide":"right"
+		},
+		{
+			"id":"487cbd0ef0afae8d",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"0000b483b2d3e1d4",
+			"fromSide":"left",
+			"toNode":"c28fa253b236e576",
+			"toSide":"right"
+		},
+		{
+			"id":"4059bb5766c90d98",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"0000b483b2d3e1d4",
+			"fromSide":"left",
+			"toNode":"8db3bd0a42c8a2e3",
+			"toSide":"right"
+		},
+		{
+			"id":"739c7aebb415f38c",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"0000b483b2d3e1d4",
+			"fromSide":"left",
+			"toNode":"b6e82a62329bee20",
 			"toSide":"right"
 		}
 	],
