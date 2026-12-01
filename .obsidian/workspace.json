@@ -28,16 +28,32 @@
             "id": "188d450440138acc",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf"
+                "file": "AI使用法则.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "agentic-ai-guide-zh-v1.1.0"
+              "icon": "lucide-file",
+              "title": "AI使用法则"
+            }
+          },
+          {
+            "id": "f1faf5b62ac20f17",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI工作使用法则.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AI工作使用法则"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -71,7 +87,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "web",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -217,8 +233,23 @@
       "bases:新建数据库": false
     }
   },
-  "active": "188d450440138acc",
+  "active": "f1faf5b62ac20f17",
   "lastOpenFiles": [
+    "AI使用法则.md",
+    "AI工作使用法则.md",
+    "image/Pasted image 20261201105516.png",
+    "image/Pasted image 20261201105054.png",
+    "image/Pasted image 20261201105008.png",
+    "image/Pasted image 20261201104839.png",
+    "image/Pasted image 20261201104748.png",
+    "image/Pasted image 20261201104318.png",
+    "image/Pasted image 20261201104209.png",
+    "image/Pasted image 20261201104133.png",
+    "image/Pasted image 20261201103636.png",
+    "image/Pasted image 20261201103016.png",
+    "Article/40人应届生五天淘汰制训练营，自认AI技术最强却被刷，问题出在哪？.md",
+    "LLM/4-Book/AI-Agents-in-Depth-zh-CN.pdf",
+    "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf",
     "LLM/4-Book/神经网络与深度学习 (邱锡鹏) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "LLM/4-Book/人工智能 一种现代的方法 (罗素 诺维格) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "面试技巧.md",
@@ -230,8 +261,6 @@
     "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/8-Agent/RAG/RAG.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/智能体评估基础.md",
-    "AI使用法则.md",
-    "image/Pasted image 20261128211020.png",
     "LLM/2-Source/8-Agent/Agent.canvas",
     "Article/告别 Agent 研发失控：vibe-workflow 实战指南.md",
     "LLM/2-Source/8-Agent/Agent_learn/1-Agent = LLM + Harness.md",
@@ -239,15 +268,6 @@
     "LLM/2-Source/7-Deep Learning/Minimind.canvas",
     "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
     "简历.md",
-    "image/Pasted image 20261127160449.png",
-    "image/Pasted image 20261127160419.png",
-    "image/Pasted image 20261127112353.png",
-    "image/Pasted image 20261127112248.png",
-    "image/Pasted image 20261127112201.png",
-    "image/Pasted image 20261127112125.png",
-    "image/Pasted image 20261127112037.png",
-    "image/Pasted image 20261126152424.png",
-    "image/Pasted image 20261126115449.png",
     "LLM/2-Source/8-Agent/智能旅行助手.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
     "LLM/2-Source/8-Agent/Agent_learn/构建自定义MCP服务器.md",
@@ -266,14 +286,10 @@
     "推理优化.md",
     "LLM/1-Plan and Outline/AI大模型开发7.5课程大纲.pdf",
     "LLM/1-Plan and Outline/AI 大模型应用开发学习路线 _ 25 年最新零基础到精通一条龙（万人收藏⭐️）.pdf",
-    "LLM/2-Source/8-Agent/Agent_learn/3-Tool Use.md",
     "LLM/2-Source/8-Agent/WorkFlow.canvas",
     "LLM/2-Source/8-Agent/Agent_learn",
     "LLM/5-Guide/transformers-docs-zh.pdf",
     "LLM/2-Source/7-Deep Learning/Deep Learning.canvas.transforms.new",
-    "LLM/6-interview/项目与综合面试",
-    "LLM/6-interview/算法与编程题",
-    "LLM/6-interview/软件工程基础",
-    "LLM/6-interview/模型训练与对齐"
+    "LLM/6-interview/项目与综合面试"
   ]
 }
