@@ -1,6 +1,5 @@
 {
 	"nodes":[
-		{"id":"8ed0c1b691012fd2","x":2353,"y":-2378,"width":260,"height":60,"type":"text","text":""},
 		{"id":"2b70e8b62df7c921","type":"text","text":"AI Agent 应用开发学习路线\nby 程序员鱼皮","x":0,"y":196,"width":250,"height":68,"color":"1"},
 		{"id":"320d3c5618788779","type":"text","text":"Agent 应用场景","x":1780,"y":575,"width":250,"height":60,"color":"2"},
 		{"id":"bc478366c039795e","type":"text","text":"阶段 2：Agent 基础概念","x":640,"y":931,"width":250,"height":60,"color":"2"},
@@ -3457,7 +3456,8 @@
 			"width":400,
 			"height":153,
 			"color":"2"
-		}
+		},
+		{"id":"67ca007a26e9b363","type":"file","file":"image/Pasted image 20261202152950.png","x":1320,"y":2406,"width":400,"height":226}
 	],
 	"edges":[
 		{"id":"74c28ce675ae2ec9","toFloating":false,"fromNode":"2b70e8b62df7c921","fromSide":"right","toNode":"d48e50524532da04","toSide":"left","color":"1"},

@@ -1839,6 +1839,87 @@
 			"y":1740,
 			"width":660,
 			"height":380
+		},
+		{"id":"703bac1971aede80","type":"file","file":"image/3890689a6386b8eefc8b31de9044b22c.png","x":-592,"y":-370,"width":592,"height":360},
+		{
+			"id":"061b685675f26511",
+			"type":"text",
+			"text":"评测集",
+			"styleAttributes":{},
+			"x":-1480,
+			"y":1660,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"d1436f0abeac07cd",
+			"type":"text",
+			"text":"结果",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":1620,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"8970b82c863c72d2",
+			"type":"text",
+			"text":"RAG检索",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":1700,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"10685cd697eaee10",
+			"type":"text",
+			"text":"证据",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":1820,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"22635f6ccc983dc7",
+			"type":"text",
+			"text":"Agent过程",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":1920,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"2b70290540a4a0e4",
+			"type":"text",
+			"text":"稳定性, 异常",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":2020,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"9bc5e0b0690c9d24",
+			"type":"text",
+			"text":"成本, 效率",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":2140,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"368cd7c585cb2833",
+			"type":"text",
+			"text":"安全, 权限",
+			"styleAttributes":{},
+			"x":-1860,
+			"y":2240,
+			"width":260,
+			"height":60
 		}
 	],
 	"edges":[
@@ -3160,6 +3241,69 @@
 			"toNode":"2c1c82ec1e79360f",
 			"toSide":"left",
 			"color":"6"
+		},
+		{
+			"id":"acbe0b6309125802",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"d1436f0abeac07cd",
+			"toSide":"right"
+		},
+		{
+			"id":"aa152381fdc4daf2",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"8970b82c863c72d2",
+			"toSide":"right"
+		},
+		{
+			"id":"b797e7ec9f6a972f",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"10685cd697eaee10",
+			"toSide":"right"
+		},
+		{
+			"id":"2729a000dadbb802",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"22635f6ccc983dc7",
+			"toSide":"right"
+		},
+		{
+			"id":"db689df55d7df89f",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"2b70290540a4a0e4",
+			"toSide":"right"
+		},
+		{
+			"id":"26fd4651dff3b3be",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"9bc5e0b0690c9d24",
+			"toSide":"right"
+		},
+		{
+			"id":"0cf7fa8ee9e528fe",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"061b685675f26511",
+			"fromSide":"left",
+			"toNode":"368cd7c585cb2833",
+			"toSide":"right"
 		}
 	],
 	"metadata":{
