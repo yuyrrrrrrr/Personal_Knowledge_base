@@ -767,39 +767,6 @@
 		},
 		{"id":"9d3047a1c702d7d3","type":"text","text":"Agent 架构模式与交互协议","x":1220,"y":1298,"width":250,"height":60,"color":"2"},
 		{
-			"id":"ac7faed6d00400a9",
-			"type":"text",
-			"text":"虚拟机VM: 有完整的应用程序和操作系统内核\n",
-			"styleAttributes":{},
-			"x":1210,
-			"y":1482,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
-			"id":"8bd401928cf9a63a",
-			"type":"text",
-			"text":"Docker容器: 在虚拟操作系统上给定 (依赖库和配置) 形成独立的环境 (容器化)\n只适合风险相对可控的方案, 一旦出现容器逃逸,会影响操作系统",
-			"styleAttributes":{},
-			"x":1210,
-			"y":1572,
-			"width":260,
-			"height":190,
-			"color":"2"
-		},
-		{
-			"id":"2a5fdfd9abf08247",
-			"type":"text",
-			"text":"Sandbox",
-			"styleAttributes":{},
-			"x":1210,
-			"y":1790,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
 			"id":"6335cc00601bf03e",
 			"type":"text",
 			"text":"Workflow: Agent常见工作流",
@@ -2817,18 +2784,6 @@
 			"color":"2"
 		},
 		{"id":"38c204904778aea8","type":"file","file":"image/Pasted image 20261122142511.png","x":2857,"y":1967,"width":400,"height":245,"color":"2"},
-		{"id":"91b3fe532a3ed402","type":"file","file":"image/Pasted image 20261122142801.png","x":3727,"y":2208,"width":400,"height":349,"color":"2"},
-		{
-			"id":"31fefc883a86f9ee",
-			"type":"text",
-			"text":"**（1）协议实现层**：这一层包含了三种协议的具体实现。MCP 基于 FastMCP 库实现，提供客户端和服务器功能；A2A 基于 Google 官方的 a2a-sdk 实现；ANP 是我们自研的轻量级实现，提供服务发现和网络管理功能，当然目前也有官方的[实现](https://github.com/agent-network-protocol/AgentConnect)，考虑到后期的迭代，因此这里只做概念的模拟。\n\n**（2）工具封装层**：这一层将协议实现封装成统一的 Tool 接口。MCPTool、A2ATool 和 ANPTool 都继承自 BaseTool，提供一致的`run()`方法。这种设计让智能体能够以相同的方式使用不同的协议。\n\n**（3）智能体集成层**：这一层是智能体与协议的集成点。所有的智能体（ReActAgent、SimpleAgent 等）都通过 Tool System 来使用协议工具，无需关心底层的协议细节。",
-			"styleAttributes":{},
-			"x":4127,
-			"y":2208,
-			"width":485,
-			"height":349,
-			"color":"2"
-		},
 		{"id":"fded5250c91a8900","type":"text","text":"工具调用面试题","x":-1920,"y":1731,"width":250,"height":60,"color":"6"},
 		{"id":"3fb040db42b16588","type":"text","text":"面试准备","x":-1120,"y":1731,"width":250,"height":60,"color":"6"},
 		{"id":"83e035e886efb6d9","type":"text","text":"阶段 7：求职备战","x":-640,"y":1731,"width":250,"height":60,"color":"6"},
@@ -3287,17 +3242,6 @@
 			"color":"2"
 		},
 		{
-			"id":"e88d192ec78c6469",
-			"type":"text",
-			"text":"|维度|Sandbox（沙箱）|虚拟机 VM|Docker 容器|\n|---|---|---|---|\n|**本质**|一种**安全/隔离理念**，不是单一技术|用 Hypervisor 虚拟出完整硬件，运行独立 OS|用 Linux namespace/cgroups 等隔离进程，共享宿主内核|\n|**隔离级别**|可高可低，取决于实现|**硬件级/强隔离**|**进程级/OS 级隔离**，较弱|\n|**包含什么**|可能是进程沙箱、浏览器沙箱、VM、容器、seccomp 等|完整 Guest OS + 应用|应用 + 依赖库，不含完整 OS 内核|\n|**启动速度**|看实现|慢，通常数十秒到分钟|快，通常毫秒到秒级|\n|**资源开销**|看实现|大，每个 VM 有独立 OS 开销|小，共享内核，镜像分层|\n|**安全边界**|目标是限制不可信代码行为|强边界，适合多租户/不可信负载|**默认不是强安全边界**，需加固|\n|**典型工具**|seccomp、gVisor、Firecracker、浏览器沙箱、WASM 沙箱|VMware、KVM、VirtualBox、Hyper-V|Docker、containerd、Podman|\n|**常见场景**|运行不可信代码、插件、AI 代码执行、浏览器标签页|多租户云、强隔离、异构 OS、遗留系统|微服务、CI/CD、应用打包、快速部署|",
-			"styleAttributes":{},
-			"x":680,
-			"y":1466,
-			"width":500,
-			"height":320,
-			"color":"2"
-		},
-		{
 			"id":"5dc978af14f7eb34",
 			"type":"text",
 			"text":"**缩放法则（Scaling Laws）**是近年来大语言模型领域最重要的发现之一。它揭示了模型性能与模型参数量、训练数据量以及计算资源之间存在着可预测的幂律关系。这一发现为大语言模型的持续发展提供了理论指导，阐明了增加资源投入能够系统性提升模型性能的底层逻辑。\n\n研究发现，在对数-对数坐标系下，模型的性能（通常用损失 Loss 来衡量）与参数量、数据量和计算量这三个因素都呈现出平滑的幂律关系[9]。简单来说，只要我们持续、按比例地增加这三个要素，模型的性能就会可预测地、平滑地提升，而不会出现明显的瓶颈。这一发现为大模型的设计和训练提供了清晰的指导：在资源允许的范围内，尽可能地扩大模型规模和训练数据量。\n\n早期的研究更侧重于增加模型参数量，但 DeepMind 在 2022 年提出的“Chinchilla 定律”对此进行了重要修正[10]。该定律指出，在给定的计算预算下，为了达到最优性能，**模型参数量和训练数据量之间存在一个最优配比**。具体来说，最优的模型应该比之前普遍认为的要小，但需要用多得多的数据进行训练。例如，一个 700 亿参数的 Chinchilla 模型，由于使用了比 GPT-3（1750 亿参数）多 4 倍的数据进行训练，其性能反而超越了后者。这一发现纠正了“越大越好”的片面认知，强调了数据效率的重要性，并指导了后续许多高效大模型（如 Llama 系列）的设计。\n\n缩放法则最令人惊奇的产物是“能力的涌现”。所谓能力涌现，是指当模型规模达到一定阈值后，会突然展现出在小规模模型中完全不存在或表现不佳的全新能力。例如，**链式思考 (Chain-of-Thought)** 、**指令遵循 (Instruction Following)** 、多步推理、代码生成等能力，都是在模型参数量达到数百亿甚至千亿级别后才显著出现的。这种现象表明，大语言模型不仅仅是简单地记忆和复述，它们在学习过程中可能形成了某种更深层次的抽象和推理能力。对于智能体开发者而言，能力的涌现意味着选择一个足够大规模的模型，是实现复杂自主决策和规划能力的前提。",
@@ -3457,7 +3401,154 @@
 			"height":153,
 			"color":"2"
 		},
-		{"id":"67ca007a26e9b363","type":"file","file":"image/Pasted image 20261202152950.png","x":1320,"y":2406,"width":400,"height":226}
+		{"id":"67ca007a26e9b363","type":"file","file":"image/Pasted image 20261202152950.png","x":1320,"y":2406,"width":449,"height":254},
+		{
+			"id":"31fefc883a86f9ee",
+			"type":"text",
+			"text":"**（1）协议实现层**：这一层包含了三种协议的具体实现。MCP 基于 FastMCP 库实现，提供客户端和服务器功能；A2A 基于 Google 官方的 a2a-sdk 实现；ANP 是我们自研的轻量级实现，提供服务发现和网络管理功能，当然目前也有官方的[实现](https://github.com/agent-network-protocol/AgentConnect)，考虑到后期的迭代，因此这里只做概念的模拟。\n\n**（2）工具封装层**：这一层将协议实现封装成统一的 Tool 接口。MCPTool、A2ATool 和 ANPTool 都继承自 BaseTool，提供一致的`run()`方法。这种设计让智能体能够以相同的方式使用不同的协议。\n\n**（3）智能体集成层**：这一层是智能体与协议的集成点。所有的智能体（ReActAgent、SimpleAgent 等）都通过 Tool System 来使用协议工具，无需关心底层的协议细节。",
+			"styleAttributes":{},
+			"x":4120,
+			"y":2126,
+			"width":485,
+			"height":349,
+			"color":"2"
+		},
+		{"id":"91b3fe532a3ed402","type":"file","file":"image/Pasted image 20261122142801.png","x":3720,"y":2126,"width":400,"height":349,"color":"2"},
+		{"id":"c3c0973e98494d5a","type":"file","file":"image/Pasted image 20261202153410.png","x":3440,"y":2557,"width":560,"height":400},
+		{
+			"id":"0f82ed402872ec72",
+			"type":"text",
+			"text":"|角色|含义|\n|---|---|\n|**MCP Host（MCP 主机）**|用户真正交互的应用，例如 IDE、桌面客户端、聊天应用、自研 AI 平台|\n|**MCP Client（MCP 客户端）**|Host 内部负责和某个 MCP Server 建立协议连接的组件|\n|**MCP Server（MCP 服务器）**|对外暴露 Tools / Resources / Prompts 等能力的服务|\n|**本地 / 远程资源**|服务器可访问的文件、数据库、API、内部系统等|\n\n官方文档里需要分清一个点：\n\n- **Host 是你在用的应用**\n- **Client 是 Host 内部的协议连接组件**\n\n这也是为什么“一个 Host 可以连多台 Server”，但“一个具体 Client 通常对应一条到某台 Server 的直接连接”。",
+			"styleAttributes":{},
+			"x":4040,
+			"y":2557,
+			"width":820,
+			"height":377
+		},
+		{
+			"id":"a0acce1ce4de0972",
+			"type":"text",
+			"text":"1. **Host / Client 发起连接**\n2. **Client 和 Server 做初始化**\n3. **双方声明各自支持的 capabilities**\n4. **客户端发现服务器提供的 tools / resources / prompts**\n5. **按需调用或读取**\n6. **结果返回给 Host，再由模型 / UI 使用**",
+			"styleAttributes":{},
+			"x":4880,
+			"y":2580,
+			"width":260,
+			"height":320
+		},
+		{
+			"id":"29ab5d4f83ae49b2",
+			"type":"text",
+			"text":"- **Tool 调用** 更像“模型知道怎么调一个函数”\n- **MCP** 更像“这个函数来自哪里、怎么发现、怎么连接、怎么按协议调”\n\n这也是为什么在 Agent 场景里，MCP 常常出现在 Tool 之前一层。",
+			"styleAttributes":{},
+			"x":4980,
+			"y":2360,
+			"width":580,
+			"height":150
+		},
+		{
+			"id":"a9b1f0e504e3c207",
+			"type":"text",
+			"text":"1. **握手与能力发现（Handshake & Discovery）**  \n    Host 启动后，会根据配置连接 MCP Server，并完成初始化。此时客户端会知道：这台服务器提供了哪些 Tools、Resources、Prompts，以及它支持哪些 capabilities。\n    \n2. **用户提问与上下文注入（Context Injection）**  \n    用户提出问题后，Host 会把“用户问题 + 已发现的工具说明 / 资源信息 / 提示词信息”一并提供给模型或应用逻辑。\n    \n3. **模型或应用做决策（Reasoning / Decision）**  \n    模型决定是否需要调用某个 Tool，或者应用决定是否读取某个 Resource、选用某个 Prompt。\n    \n4. **路由与执行（Routing & Execution）**  \n    Host / Client 按协议把请求发给 MCP Server。Server 在自己的进程或远端服务中执行真正的逻辑，例如查天气、读文件、查数据库。\n    \n5. **结果回传与继续生成（Result Feedback）**  \n    Server 把结果返回给 Client，Client 再把结果交回 Host，由 Host 继续让模型生成最终回答，或者直接展示给用户。",
+			"styleAttributes":{},
+			"x":5160,
+			"y":2516,
+			"width":520,
+			"height":460
+		},
+		{
+			"id":"d47e8150d507df65",
+			"type":"text",
+			"text":"# 两类常见传输: STDIO与HTTP系列\n根据 **MCP 官方传输规范**（文档以 [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) 等页面为准，版本会迭代），当前主线标准传输是：\n\n1. **stdio**\n2. **Streamable HTTP**\n\n官方还明确说明：\n\n- **Streamable HTTP** 取代了 **2024-11-05 版本中的 HTTP+SSE transport**\n- 新的 HTTP 传输里，服务器**仍然可以使用 SSE 作为流式返回机制**\n\n也就是说，今天更准确的理解应该是：\n\n- **STDIO**：本地子进程通信\n- **Streamable HTTP**：独立服务进程，通过 HTTP 通信，必要时可配合 SSE 流式返回\n\n而你在很多旧资料、旧案例、适配器配置里看到的 `sse`，通常属于：\n\n- 旧的 HTTP+SSE transport 叫法\n- 或兼容写法\n- 或具体库层面对历史接口的保留\n\n![传输方式对照：stdio（子进程管道）与 Streamable HTTP（独立 HTTP 服务，可含 SSE 流式）及历史 SSE 兼容语境](https://didilili.github.io/ai-agents-from-zero/images/20/20-5-3-1.jpeg)\n\n结合仓库现有案例，可以这样看：\n\n|传输方式|更适合什么场景|对应案例|\n|---|---|---|\n|**STDIO**|本地、轻量、由客户端拉起服务端进程|`McpServerByFastMCP.py`|\n|**SSE / HTTP 兼容教学写法**|理解历史资料、理解远程服务形态|`McpServerWeatherByFastMCP.py`、`mcp.json`|\n|**当前规范重点**|优先理解为 `Streamable HTTP`|新项目应以官方规范为准|\n\n读仓库案例时记住两点：\n\n- **本章案例保留 `sse` 写法，是为了兼容仓库现有代码**\n- **当前规范重点应理解为 `stdio + Streamable HTTP`**",
+			"styleAttributes":{},
+			"x":5740,
+			"y":2520,
+			"width":460,
+			"height":456
+		},
+		{
+			"id":"4e3ba99731509571",
+			"type":"text",
+			"text":"MCP 真正落地时，传输方式只是第一层，安全边界同样重要。结合官方安全实践，先记住下面几条：\n\n- **写操作要有人确认**：删除、外呼、支付、批量修改这类 Tool，不要默认让模型静默执行。\n- **HTTP 服务要做鉴权和来源校验**：至少要考虑 token、会话身份、Origin / 来源校验，而不是“能连上就算接入成功”。\n- **本地服务尽量收口暴露范围**：能只监听本机就不要默认对公网开放，避免把调试用 MCP Server 直接变成外网入口。\n- **日志与业务数据要分级处理**：进度、错误、调试日志很有用，但不要把敏感配置、私有数据原样暴露给模型或不可信客户端。",
+			"styleAttributes":{},
+			"x":5600,
+			"y":2180,
+			"width":540,
+			"height":330
+		},
+		{
+			"id":"2a5fdfd9abf08247",
+			"type":"text",
+			"text":"Sandbox",
+			"styleAttributes":{},
+			"x":1146,
+			"y":1798,
+			"width":260,
+			"height":60,
+			"color":"2"
+		},
+		{
+			"id":"e88d192ec78c6469",
+			"type":"text",
+			"text":"|维度|Sandbox（沙箱）|虚拟机 VM|Docker 容器|\n|---|---|---|---|\n|**本质**|一种**安全/隔离理念**，不是单一技术|用 Hypervisor 虚拟出完整硬件，运行独立 OS|用 Linux namespace/cgroups 等隔离进程，共享宿主内核|\n|**隔离级别**|可高可低，取决于实现|**硬件级/强隔离**|**进程级/OS 级隔离**，较弱|\n|**包含什么**|可能是进程沙箱、浏览器沙箱、VM、容器、seccomp 等|完整 Guest OS + 应用|应用 + 依赖库，不含完整 OS 内核|\n|**启动速度**|看实现|慢，通常数十秒到分钟|快，通常毫秒到秒级|\n|**资源开销**|看实现|大，每个 VM 有独立 OS 开销|小，共享内核，镜像分层|\n|**安全边界**|目标是限制不可信代码行为|强边界，适合多租户/不可信负载|**默认不是强安全边界**，需加固|\n|**典型工具**|seccomp、gVisor、Firecracker、浏览器沙箱、WASM 沙箱|VMware、KVM、VirtualBox、Hyper-V|Docker、containerd、Podman|\n|**常见场景**|运行不可信代码、插件、AI 代码执行、浏览器标签页|多租户云、强隔离、异构 OS、遗留系统|微服务、CI/CD、应用打包、快速部署|",
+			"styleAttributes":{},
+			"x":616,
+			"y":1474,
+			"width":500,
+			"height":320,
+			"color":"2"
+		},
+		{
+			"id":"ac7faed6d00400a9",
+			"type":"text",
+			"text":"虚拟机VM: 有完整的应用程序和操作系统内核\n",
+			"styleAttributes":{},
+			"x":1146,
+			"y":1490,
+			"width":260,
+			"height":60,
+			"color":"2"
+		},
+		{
+			"id":"8bd401928cf9a63a",
+			"type":"text",
+			"text":"Docker容器: 在虚拟操作系统上给定 (依赖库和配置) 形成独立的环境 (容器化)\n只适合风险相对可控的方案, 一旦出现容器逃逸,会影响操作系统",
+			"styleAttributes":{},
+			"x":1146,
+			"y":1580,
+			"width":260,
+			"height":190,
+			"color":"2"
+		},
+		{
+			"id":"1e9b9b09c171f9c1",
+			"type":"text",
+			"text":"|概念|它解决什么问题|一句话理解|\n|---|---|---|\n|**Tool**|系统有哪些可调用能力|能力层|\n|**Function Calling**|模型怎么把“调工具”表达出来|调用机制|\n|**RAG**|模型缺知识时怎么拿上下文|上下文增强|\n|**MCP**|工具 / 资源 / Prompt 怎么标准化接入|连接协议|\n|**Agent**|什么时候用什么能力、按什么顺序做|决策与编排层|",
+			"styleAttributes":{},
+			"x":616,
+			"y":2020,
+			"width":544,
+			"height":280
+		},
+		{
+			"id":"eba322bb60cfdeb8",
+			"type":"text",
+			"text":"一个更接近真实项目的完整链路通常像这样：\n\n1. 用户提出一个目标\n2. **Agent** 先判断该怎么做\n3. 如果缺知识，就先走 **RAG**\n4. 如果缺动作能力，就通过 **Function Calling** 去调 **Tool**\n5. 这些 Tool 可能是本地写的，也可能来自 **MCP**\n6. Agent 再根据返回结果继续判断，直到最终完成任务（需设好迭代上限与超时，避免死循环）\n\n所以关系可以简写成：\n\n- **Agent = 决策层**\n- **Tool = 能力层**\n- **Function Calling = 调用机制**\n- **RAG = 上下文增强**\n- **MCP = 外部能力接入协议**",
+			"styleAttributes":{},
+			"x":80,
+			"y":2000,
+			"width":536,
+			"height":480
+		},
+		{
+			"id":"7bf20e38de643653",
+			"type":"text",
+			"text":"# 如何选择 Agent 架构\n每个业务在做 Agent 的时候，首先遇到的第一个问题就是如何选择架构，用本地 Agent 还是云端 Agent 还是混合架构。\n我的核心观点：业务上看“人在不在场”，安全上看“Agent 拿到了谁的权限”；长期看，本地和云端不是二选一，而是同一个 Agent 的两种运行位置。\n### 3.1 业务维度：人在不在场\n人在场：任务短、交互多，需要边看边调整，比如改代码、整理文件、写文档。适合本地：环境是现成的，用户随时能看、能停、能接管。人不在场：任务长、需要无人值守，比如跑几个小时的测试、定时处理数据、响应业务事件。适合云端：不依赖个人电脑一直开着，也便于统一调度和协作。\n随着 Agent 能独立工作的时间越来越长，“人不在场”的任务会越来越多，云端的比重也会持续上升。\n### 3.2 安全维度：权限过大 vs 隔离不足\n\n本地 Agent 最被低估的风险，是它默认拥有用户的完整身份：已登录的浏览器、SSH 密钥、云平台命令行凭证、企业内网访问权限。一旦它读到被投毒的网页或文件，攻击者就等于在用你的身份操作。靠用户逐条审批也很难兜住——Anthropic 公开的数据显示，用户对权限请求的批准率约为 93%。\n云端 Agent 反而更容易做到最小权限：沙箱从零权限起步，凭证可以不进入沙箱。它的难点在于隔离必须做扎实，普通容器不能当作不可突破的边界。\n### 3.3 两个维度结合：怎么选\n人在场 + 一般数据 → 本地，配合权限审批和目录范围限制。人不在场 + 业务系统 → 云端，做好身份授权、沙箱隔离和凭证托管。人不在场 + 本地机器 → 风险最高，尽量避免。 确实需要的话，把 Agent 放进本地容器或虚拟机里运行，不要直接跑在主力机上。数据绝对不能出内网 → 选私有化部署，让模型、运行时和数据都在企业控制范围内。\n### 3.4 终局不是二选一，而是“会话可以搬家”\n头部产品已经在往这个方向走：Devin CLI 先在本地终端工作，任务变大后可以把同一个会话交给云端继续跑；Manus 除了云端网页版，也推出了能操作本机文件和应用的桌面端 Studio；OpenAI 的 dots 有自己的云电脑，但经授权也能连接、操作用户的笔记本。\n趋势上，本地和云端不会是两条路线，而会成为同一个 Agent 的两种运行位置。以后用户不会选“装本地版还是用云端版”，只会关心“这个任务现在在哪儿跑最合适”。\n### 3.5 对今天的业务：先单一，后混合\n个人生产力工具：先做本地，体验最好、启动最快。企业业务系统：先做云端（或私有云），统一管理、授权和审计。混合架构：等确实出现“既要操作本机、又要后台长跑”的需求再做。一开始就上混合，会把大量精力耗在状态同步、权限委派和断线恢复上。\n### 3.6 两个常见误区\n“选本地是为了数据安全”：如果调用的是云端模型，文件内容照样会上传。本地运行时不能保证数据不出端，要看完整的数据流。“选云端显得更产品化”：很多团队低估了云端的隐性成本——沙箱、多租户隔离、资源调度、任务恢复，每一项都是硬骨头。",
+			"styleAttributes":{},
+			"x":-2200,
+			"y":1975,
+			"width":900,
+			"height":1245
+		}
 	],
 	"edges":[
 		{"id":"74c28ce675ae2ec9","toFloating":false,"fromNode":"2b70e8b62df7c921","fromSide":"right","toNode":"d48e50524532da04","toSide":"left","color":"1"},

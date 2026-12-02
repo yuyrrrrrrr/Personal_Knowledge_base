@@ -8,51 +8,37 @@
         "type": "tabs",
         "children": [
           {
-            "id": "4347f7c14583a8a6",
-            "type": "leaf",
-            "state": {
-              "type": "canvas",
-              "state": {
-                "file": "LLM/2-Source/8-Agent/RAG/RAG.canvas",
-                "viewState": {
-                  "x": -1625.0019067452674,
-                  "y": 2017.266095550684,
-                  "zoom": -0.1840733794587774
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "RAG"
-            }
-          },
-          {
             "id": "52b0e47109a8d1c4",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
-                "file": "LLM/2-Source/8-Agent/Agent.canvas",
+                "file": "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
                 "viewState": {
-                  "x": 1619.394357318152,
-                  "y": 2755.655514516273,
-                  "zoom": -0.6666666666666663
+                  "x": 1454.15721059136,
+                  "y": 1070.7602842715032,
+                  "zoom": -0.333333333333333
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "Agent"
+              "title": "LangGraph"
             }
           },
           {
             "id": "dc90f80cef826290",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
-                "mode": "source",
-                "source": false
+                "file": "LLM/2-Source/8-Agent/Agent.canvas",
+                "viewState": {
+                  "x": -1583.3408547122565,
+                  "y": 2780.7645201335104,
+                  "zoom": -1
+                }
               },
-              "icon": "lucide-file",
-              "title": "MCP协议实战"
+              "icon": "lucide-layout-dashboard",
+              "title": "Agent"
             }
           }
         ],
@@ -90,7 +76,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "web",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -118,7 +104,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5
+    "width": 255.5,
+    "collapsed": true
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -236,13 +223,20 @@
       "bases:新建数据库": false
     }
   },
-  "active": "52b0e47109a8d1c4",
+  "active": "dc90f80cef826290",
   "lastOpenFiles": [
+    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
+    "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
+    "image/Pasted image 20261202170000.png",
+    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
+    "LLM/2-Source/8-Agent/Skill.canvas",
+    "image/Pasted image 20261202161824.png",
+    "LLM/2-Source/8-Agent/Agent.canvas",
+    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
+    "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
+    "image/Pasted image 20261202153410.png",
     "image/Pasted image 20261202152950.png",
     "AI工作使用法则.md",
-    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
-    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
-    "LLM/2-Source/8-Agent/Agent.canvas",
     "image/3890689a6386b8eefc8b31de9044b22c.png",
     "Article/吴恩达斯坦福对谈：关于 AI Agent 和工程师未来的 5 个判断.md",
     "Article/40人应届生五天淘汰制训练营，自认AI技术最强却被刷，问题出在哪？.md",
@@ -271,25 +265,17 @@
     "LLM/2-Source/5-Prompt Engineering/Prompt Engineering Mind.canvas",
     "AI使用法则.md",
     "AI开发使用法则.md",
-    "面试题.md",
     "image/Pasted image 20261201105516.png",
     "image/Pasted image 20261201105054.png",
     "image/Pasted image 20261201105008.png",
     "image/Pasted image 20261201104839.png",
     "image/Pasted image 20261201104748.png",
-    "image/Pasted image 20261201104318.png",
-    "image/Pasted image 20261201104209.png",
-    "image/Pasted image 20261201104133.png",
-    "image/Pasted image 20261201103636.png",
     "LLM/4-Book/AI-Agents-in-Depth-zh-CN.pdf",
     "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf",
     "LLM/4-Book/神经网络与深度学习 (邱锡鹏) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "LLM/4-Book/人工智能 一种现代的方法 (罗素 诺维格) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
     "LLM/2-Source/4-MySQL/MySQL Mind.canvas",
-    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/7-Deep Learning/Minimind.canvas",
-    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
-    "LLM/2-Source/8-Agent/智能旅行助手.canvas",
     "LLM/1-Plan and Outline/AI大模型开发7.5课程大纲.pdf",
     "LLM/1-Plan and Outline/AI 大模型应用开发学习路线 _ 25 年最新零基础到精通一条龙（万人收藏⭐️）.pdf",
     "LLM/2-Source/8-Agent/Agent_learn",
