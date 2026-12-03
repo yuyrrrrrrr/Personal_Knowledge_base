@@ -4,45 +4,27 @@
     "type": "split",
     "children": [
       {
-        "id": "26380fe5f01fea77",
+        "id": "bb6cb61f92eaff99",
         "type": "tabs",
         "children": [
           {
-            "id": "52b0e47109a8d1c4",
+            "id": "560eb5e9d2d51be9",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
-                "file": "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
+                "file": "LLM/2-Source/MultiModal/多模态.canvas",
                 "viewState": {
-                  "x": 1454.15721059136,
-                  "y": 1070.7602842715032,
-                  "zoom": -0.333333333333333
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "LangGraph"
-            }
-          },
-          {
-            "id": "dc90f80cef826290",
-            "type": "leaf",
-            "state": {
-              "type": "canvas",
-              "state": {
-                "file": "LLM/2-Source/8-Agent/Agent.canvas",
-                "viewState": {
-                  "x": -1583.3408547122565,
-                  "y": 2780.7645201335104,
-                  "zoom": -1
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "Agent"
+              "title": "多模态"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -104,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5,
-    "collapsed": true
+    "width": 255.5
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -223,21 +204,42 @@
       "bases:新建数据库": false
     }
   },
-  "active": "dc90f80cef826290",
+  "active": "560eb5e9d2d51be9",
   "lastOpenFiles": [
-    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
+    "LLM/2-Source/MultiModal/多模态.canvas",
+    "LLM/3-Thesis/Advanced/2103.00020v1-CLIP.pdf",
+    "LLM/3-Thesis/Advanced/VIT论文.pdf",
+    "LLM/3-Thesis/Advanced/deepseekv1.pdf",
+    "LLM/3-Thesis/Advanced/BLIP2.pdf",
+    "LLM/3-Thesis/Advanced/BLIP.pdf",
+    "LLM/3-Thesis/Advanced/ALBEF.pdf",
+    "LLM/3-Thesis/Basic/3-2005.14165v4-GPT3.pdf",
+    "LLM/3-Thesis/Basic/1409.1556v6-VGG.pdf",
+    "LLM/3-Thesis/Basic/1902.00751v2-adapter.pdf",
+    "LLM/3-Thesis/Basic/1602.07261v2-InceptionNetV4.pdf",
+    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
+    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
+    "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
+    "LLM/2-Source/7-Deep Learning/3-RNN/1-RNN：模型开始理解自然语言序列.md",
+    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
+    "image/Pasted image 20261203094647.png",
+    "image/Pasted image 20261203092059.png",
+    "image/Pasted image 20261203090221.png",
+    "image/Pasted image 20261203085914.png",
+    "image/Pasted image 20261203085601.png",
+    "image/Pasted image 20261203085508.png",
+    "image/Pasted image 20261203085403.png",
+    "image/Pasted image 20261203085250.png",
+    "image/Pasted image 20261203085156.png",
+    "image/Pasted image 20261203085104.png",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
-    "image/Pasted image 20261202170000.png",
+    "业务与项目.canvas",
+    "LLM/2-Source/8-Agent/Agent.canvas",
+    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
     "LLM/2-Source/8-Agent/Skill.canvas",
-    "image/Pasted image 20261202161824.png",
-    "LLM/2-Source/8-Agent/Agent.canvas",
-    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
-    "image/Pasted image 20261202153410.png",
-    "image/Pasted image 20261202152950.png",
     "AI工作使用法则.md",
-    "image/3890689a6386b8eefc8b31de9044b22c.png",
     "Article/吴恩达斯坦福对谈：关于 AI Agent 和工程师未来的 5 个判断.md",
     "Article/40人应届生五天淘汰制训练营，自认AI技术最强却被刷，问题出在哪？.md",
     "Article/学习开源项目时我们应该画哪些图？.md",
@@ -256,29 +258,9 @@
     "Article/Andrew Karpathy使用AI的四个层级.md",
     "Article/We-dont-have-the-nouns-yet.md",
     "LLM/2-Source/Test/单元测试.md",
-    "LLM/2-Source/Test",
     "LLM/AI Concept.md",
     "LLM/从零开始的AI学习之路.canvas",
     "LLM/5-Guide/transformers-auto-text-classification.canvas",
-    "LLM/5-Guide/transformers-docs-zh.pdf",
-    "LLM/2-Source/7-Deep Learning/MiniMind 相关面试题.md",
-    "LLM/2-Source/5-Prompt Engineering/Prompt Engineering Mind.canvas",
-    "AI使用法则.md",
-    "AI开发使用法则.md",
-    "image/Pasted image 20261201105516.png",
-    "image/Pasted image 20261201105054.png",
-    "image/Pasted image 20261201105008.png",
-    "image/Pasted image 20261201104839.png",
-    "image/Pasted image 20261201104748.png",
-    "LLM/4-Book/AI-Agents-in-Depth-zh-CN.pdf",
-    "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf",
-    "LLM/4-Book/神经网络与深度学习 (邱锡鹏) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-    "LLM/4-Book/人工智能 一种现代的方法 (罗素 诺维格) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-    "LLM/2-Source/4-MySQL/MySQL Mind.canvas",
-    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
-    "LLM/1-Plan and Outline/AI大模型开发7.5课程大纲.pdf",
-    "LLM/1-Plan and Outline/AI 大模型应用开发学习路线 _ 25 年最新零基础到精通一条龙（万人收藏⭐️）.pdf",
-    "LLM/2-Source/8-Agent/Agent_learn",
-    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas.transforms.new"
+    "LLM/2-Source/7-Deep Learning/MiniMind 相关面试题.md"
   ]
 }
