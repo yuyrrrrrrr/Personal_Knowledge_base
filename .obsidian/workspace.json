@@ -4,24 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "bb6cb61f92eaff99",
+        "id": "1a09670d2eab4d5d",
         "type": "tabs",
         "children": [
           {
-            "id": "560eb5e9d2d51be9",
+            "id": "c9d462d8a18df5c6",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
-                "file": "LLM/2-Source/MultiModal/多模态.canvas",
+                "file": "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
                 "viewState": {
-                  "x": 0,
-                  "y": 0,
-                  "zoom": 0
+                  "x": 936.1241867534226,
+                  "y": -327.682522722697,
+                  "zoom": -2.1593484403345102
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "多模态"
+              "title": "大模型微调实践"
             }
           }
         ]
@@ -204,8 +204,41 @@
       "bases:新建数据库": false
     }
   },
-  "active": "560eb5e9d2d51be9",
+  "active": "c9d462d8a18df5c6",
   "lastOpenFiles": [
+    "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
+    "LLM/2-Source/8-Agent/Agent.canvas",
+    "LLM/2-Source/8-Agent/Skill.canvas",
+    "image/Pasted image 20261204155418.png",
+    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
+    "LLM/2-Source/8-Agent/Agent_learn/Plan and Reflection.md",
+    "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
+    "LLM/2-Source/8-Agent/智能旅行助手.canvas",
+    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
+    "Article/AI 教出来的程序员和其他程序员会有什么区别？.md",
+    "LLM/Karpathy_LLM_训练管线知识图谱.canvas",
+    "LLM/Deep Dive into LLMs like ChatGPT.md",
+    "LLM/Contextual Design Mechanism.md",
+    "LLM/AI Concept.md",
+    "LLM/从零开始的AI学习之路.canvas",
+    "LLM/1-Plan and Outline/AI大模型开发7.5课程大纲.pdf",
+    "LLM/7-面试/Agent面试.md",
+    "LLM/7-面试/大模型工程面试题.md",
+    "LLM/7-面试/AI编程面试题.md",
+    "LLM/7-面试/LangChain框架面试题.md",
+    "LLM/7-面试/LLM工具调用面试题.md",
+    "LLM/7-面试/RAG面试题.md",
+    "LLM/7-面试/面试题.md",
+    "LLM/7-面试",
+    "image/Pasted image 20261204101229.png",
+    "image/Pasted image 20261204100640.png",
+    "image/Pasted image 20261204094631.png",
+    "image/Pasted image 20261204083101.png",
+    "image/Pasted image 20261204082556.png",
+    "image/Pasted image 20261203171208.png",
+    "image/Pasted image 20261203171105.png",
+    "image/Pasted image 20261203171003.png",
+    "image/Pasted image 20261203170641.png",
     "LLM/2-Source/MultiModal/多模态.canvas",
     "LLM/3-Thesis/Advanced/2103.00020v1-CLIP.pdf",
     "LLM/3-Thesis/Advanced/VIT论文.pdf",
@@ -215,29 +248,10 @@
     "LLM/3-Thesis/Advanced/ALBEF.pdf",
     "LLM/3-Thesis/Basic/3-2005.14165v4-GPT3.pdf",
     "LLM/3-Thesis/Basic/1409.1556v6-VGG.pdf",
-    "LLM/3-Thesis/Basic/1902.00751v2-adapter.pdf",
-    "LLM/3-Thesis/Basic/1602.07261v2-InceptionNetV4.pdf",
     "LLM/2-Source/7-Deep Learning/Minimind.canvas",
-    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
     "LLM/2-Source/7-Deep Learning/3-RNN/1-RNN：模型开始理解自然语言序列.md",
-    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
-    "image/Pasted image 20261203094647.png",
-    "image/Pasted image 20261203092059.png",
-    "image/Pasted image 20261203090221.png",
-    "image/Pasted image 20261203085914.png",
-    "image/Pasted image 20261203085601.png",
-    "image/Pasted image 20261203085508.png",
-    "image/Pasted image 20261203085403.png",
-    "image/Pasted image 20261203085250.png",
-    "image/Pasted image 20261203085156.png",
-    "image/Pasted image 20261203085104.png",
-    "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
-    "业务与项目.canvas",
-    "LLM/2-Source/8-Agent/Agent.canvas",
-    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
-    "LLM/2-Source/8-Agent/Skill.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
     "AI工作使用法则.md",
     "Article/吴恩达斯坦福对谈：关于 AI Agent 和工程师未来的 5 个判断.md",
@@ -246,21 +260,6 @@
     "Article/玩具 Demo 到稳定交付：个人开发者的 3 条 AI 编程工程铁律.md",
     "Article/刷了 6800 份 AI 岗位招聘要求，发现企业更看重这些能力！.md",
     "Article/如何阅读代码：一篇关于代码阅读方法的文章翻译.md",
-    "Article/你的游戏本身就是 Harness：如何让 AI Agent 读懂游戏并高速迭代？（译文）.md",
-    "Article/把 AI 训成原始人就能省 65% Token 费？扒一扒 GitHub 趋势榜这个十万星的神奇项目.md",
-    "Article/当“生成代码”不再是瓶颈：AI 编程的隐形天花板.md",
-    "Article/告别 Agent 研发失控：vibe-workflow 实战指南.md",
-    "Article/开发者低估了AI的能力！Claude工程负责人：用旧方法指挥Agent，开发者们反倒成了“传送带”.md",
-    "Article/我不得不把才华埋葬在昨天.md",
-    "Article/做 RAG 检索天天翻车？扒完 6.7 万星的 Docling，我终于找到了文档解析的最优解！.md",
-    "Article/AI时代，代码Review还有必要吗？.md",
-    "Article/AI 时代学习开源项目的正确姿势.md",
-    "Article/Andrew Karpathy使用AI的四个层级.md",
-    "Article/We-dont-have-the-nouns-yet.md",
-    "LLM/2-Source/Test/单元测试.md",
-    "LLM/AI Concept.md",
-    "LLM/从零开始的AI学习之路.canvas",
-    "LLM/5-Guide/transformers-auto-text-classification.canvas",
-    "LLM/2-Source/7-Deep Learning/MiniMind 相关面试题.md"
+    "Article/你的游戏本身就是 Harness：如何让 AI Agent 读懂游戏并高速迭代？（译文）.md"
   ]
 }
