@@ -4,27 +4,53 @@
     "type": "split",
     "children": [
       {
-        "id": "1a09670d2eab4d5d",
+        "id": "b0ee58ac30dbd814",
         "type": "tabs",
         "children": [
           {
-            "id": "c9d462d8a18df5c6",
+            "id": "8c94d97df081bf7b",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
-                "viewState": {
-                  "x": 936.1241867534226,
-                  "y": -327.682522722697,
-                  "zoom": -2.1593484403345102
-                }
+                "file": "AI使用法则.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "大模型微调实践"
+              "icon": "lucide-file",
+              "title": "AI使用法则"
+            }
+          },
+          {
+            "id": "588dc526bfbdfec3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI开发使用法则.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AI开发使用法则"
+            }
+          },
+          {
+            "id": "73624aa52e183cdd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI编程规范.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AI编程规范"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -204,13 +230,28 @@
       "bases:新建数据库": false
     }
   },
-  "active": "c9d462d8a18df5c6",
+  "active": "73624aa52e183cdd",
   "lastOpenFiles": [
+    "业务与项目.canvas",
+    "AI工作使用法则.md",
+    "AI开发使用法则.md",
+    "AI使用法则.md",
+    "Vibe Coding/method/06 Vibe Coding 代码质量保障.pdf",
+    "Vibe Coding/method/05 Vibe Coding 效率提升技巧.pdf",
+    "Vibe Coding/method/04 Vibe Coding 幻觉和死循环处理.pdf",
+    "Vibe Coding/method/03 Vibe Coding 上下文管理技巧.pdf",
+    "Vibe Coding/method/02 Vibe Coding 对话工程技巧.pdf",
+    "Vibe Coding/method/01 Vibe Coding 五大核心心法.pdf",
+    "Vibe Coding/method/00 Vibe Coding 经验技巧总览.pdf",
+    "Vibe Coding/method/07 Vibe Coding 代码重构技巧.pdf",
+    "Vibe Coding/method/08 Vibe Coding 性能优化技巧.pdf",
+    "Vibe Coding/method/09 Vibe Coding 安全防护技巧.pdf",
+    "Article/刷了 6800 份 AI 岗位招聘要求，发现企业更看重这些能力！.md",
+    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "LLM/2-Source/8-Agent/Agent.canvas",
     "LLM/2-Source/8-Agent/Skill.canvas",
     "image/Pasted image 20261204155418.png",
-    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/Plan and Reflection.md",
     "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
     "LLM/2-Source/8-Agent/智能旅行助手.canvas",
@@ -221,7 +262,6 @@
     "LLM/Contextual Design Mechanism.md",
     "LLM/AI Concept.md",
     "LLM/从零开始的AI学习之路.canvas",
-    "LLM/1-Plan and Outline/AI大模型开发7.5课程大纲.pdf",
     "LLM/7-面试/Agent面试.md",
     "LLM/7-面试/大模型工程面试题.md",
     "LLM/7-面试/AI编程面试题.md",
@@ -229,7 +269,6 @@
     "LLM/7-面试/LLM工具调用面试题.md",
     "LLM/7-面试/RAG面试题.md",
     "LLM/7-面试/面试题.md",
-    "LLM/7-面试",
     "image/Pasted image 20261204101229.png",
     "image/Pasted image 20261204100640.png",
     "image/Pasted image 20261204094631.png",
@@ -240,26 +279,14 @@
     "image/Pasted image 20261203171003.png",
     "image/Pasted image 20261203170641.png",
     "LLM/2-Source/MultiModal/多模态.canvas",
-    "LLM/3-Thesis/Advanced/2103.00020v1-CLIP.pdf",
-    "LLM/3-Thesis/Advanced/VIT论文.pdf",
-    "LLM/3-Thesis/Advanced/deepseekv1.pdf",
-    "LLM/3-Thesis/Advanced/BLIP2.pdf",
-    "LLM/3-Thesis/Advanced/BLIP.pdf",
-    "LLM/3-Thesis/Advanced/ALBEF.pdf",
-    "LLM/3-Thesis/Basic/3-2005.14165v4-GPT3.pdf",
-    "LLM/3-Thesis/Basic/1409.1556v6-VGG.pdf",
     "LLM/2-Source/7-Deep Learning/Minimind.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
     "LLM/2-Source/7-Deep Learning/3-RNN/1-RNN：模型开始理解自然语言序列.md",
     "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
     "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
-    "AI工作使用法则.md",
     "Article/吴恩达斯坦福对谈：关于 AI Agent 和工程师未来的 5 个判断.md",
     "Article/40人应届生五天淘汰制训练营，自认AI技术最强却被刷，问题出在哪？.md",
     "Article/学习开源项目时我们应该画哪些图？.md",
-    "Article/玩具 Demo 到稳定交付：个人开发者的 3 条 AI 编程工程铁律.md",
-    "Article/刷了 6800 份 AI 岗位招聘要求，发现企业更看重这些能力！.md",
-    "Article/如何阅读代码：一篇关于代码阅读方法的文章翻译.md",
-    "Article/你的游戏本身就是 Harness：如何让 AI Agent 读懂游戏并高速迭代？（译文）.md"
+    "Article/玩具 Demo 到稳定交付：个人开发者的 3 条 AI 编程工程铁律.md"
   ]
 }
