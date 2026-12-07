@@ -45,7 +45,7 @@ AI：_"好的！非常理解您的需求！为了帮您深入排查这个 React 
 
 看看同一个 React 重复渲染问题，两种 Agent 的输出：
 
-||普通 Agent（69 Tokens）|野人 Agent（19 Tokens）|
+|普通 Agent（69 Tokens）|野人 Agent（19 Tokens）|
 |---|---|---|
 |**回复内容**|"The reason your React component is re-rendering is likely because you're creating a new object reference on each render cycle. When you pass an inline object as a prop, React's shallow comparison sees it as a different object every time, which triggers a re-render. I'd recommend using useMemo to memoize the object."|"New object ref each render. Inline object prop = new ref = re-render. Wrap in `useMemo`."|
 |**诊断**|正确|正确|

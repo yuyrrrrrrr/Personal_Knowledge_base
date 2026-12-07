@@ -1,4 +1,3 @@
-# 手搓 Mini Transformer前需要了解的编码器和解码器
 
 ## 手搓 Mini Transformer 前要知道的编码器工作流程
 ![](../../../../image/Pasted%20image%2020261101143107.png)
