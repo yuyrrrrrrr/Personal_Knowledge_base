@@ -3313,9 +3313,9 @@
 			"text":"也就是说，**Tool Calling 不是脱离消息机制另起炉灶，它本质上仍然发生在消息流之中。**\n\n![bind_tools 与 Agent 自动执行工具的边界：绑定工具只提供 schema，Agent 才负责循环执行工具并写回观察结果](https://didilili.github.io/ai-agents-from-zero/images/17/17-2-1-2.svg)",
 			"styleAttributes":{},
 			"x":1940,
-			"y":2803,
+			"y":3060,
 			"width":560,
-			"height":325,
+			"height":68,
 			"color":"2"
 		},
 		{

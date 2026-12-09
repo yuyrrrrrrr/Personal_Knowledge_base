@@ -1145,61 +1145,6 @@
 			"color":"4"
 		},
 		{
-			"id":"c9d8343c94d77ab9",
-			"type":"text",
-			"text":"这两个方法都能“把内容写入向量库”，但适合的场景不完全一样：\n\n|方法|更适合什么场景|直观理解|\n|---|---|---|\n|`from_documents(...)`|你手里已经有一批 `Document` 对象，想一次性建库|更像“一步到位建索引”|\n|`add_texts(...)`|你有字符串列表，或想持续追加数据|更像“在已有向量库上增量写入”|\n\n初学阶段你不用纠结谁绝对更高级，只要知道：\n\n- 它们都在做“文本向量化 + 写入向量库”\n- 区别主要是入参结构和工程组织方式",
-			"styleAttributes":{},
-			"x":-2640,
-			"y":-186,
-			"width":480,
-			"height":320,
-			"color":"4"
-		},
-		{
-			"id":"4f957db8d05c56a8",
-			"type":"text",
-			"text":"它做的事情可以概括成：\n\n1. 先准备若干 `Document`（`page_content` + `metadata`，在完整 RAG 中常由加载器与切分器产生）\n2. 用 `DashScopeEmbeddings` 把 `page_content` 向量化\n3. 用 `Redis.from_documents(...)` 一次性写入 Redis\n4. 再通过 `as_retriever()` 生成检索器\n5. 对查询文本做相似度检索\n\n这个案例最值得初学者理解的地方是：\n\n- 向量库里存的不是孤零零的数字，而是和 `Document` 结构结合起来的内容\n- 检索出来的结果不是“向量本身”，而是对应的 `Document`\n- 这正是 RAG 后面能把检索结果塞回 Prompt 的基础\n\n【案例源码】`案例与源码-2-LangChain框架/09-embedding/EmbeddingStoreRedis.py`\n\n```python\n\"\"\"\n【案例】将 Document 列表向量化并写入 Redis（langchain_community）\n\n对应教程章节：第 18 章 - 向量数据库与 Embedding 实战 → 6.1 案例：把 Document 列表写入 Redis，再用检索器取回结果\n\n知识点速览：\n- 这是本章最贴近“向量库实战入口”的案例，演示的是：先准备 Document，再向量化，再写入 Redis，最后按相似度检索。\n- Redis.from_documents() 会自动读取每个 Document 的 page_content，调用 embedding 做向量化，并把原文、向量、metadata 一起写入 Redis。\n- as_retriever() 得到的是检索器；invoke(查询文本) 时，LangChain 会先把查询文本转成向量，再去库里找最相关的 Document。\n- 这个案例是 RAG 的底层能力演示，不包含文档加载器、文本分割器和“检索后交给大模型生成答案”的完整流程。\n- redis_url 和 index_name 要与本地环境一致；如果要复用已有索引，查询端也必须使用同一个 index_name。\n\"\"\"\n\n# pip install langchain-community dashscope redis redisvl\nimport os\nfrom langchain_community.embeddings import DashScopeEmbeddings\nfrom langchain_community.vectorstores import Redis\nfrom langchain_core.documents import Document\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\n# 1. 初始化嵌入模型\nembeddings = DashScopeEmbeddings(\n    model=\"text-embedding-v3\", dashscope_api_key=os.getenv(\"aliQwen-api\")\n)\n\n# 2. 构造 Document 列表：page_content 是正文，metadata 是附加信息\n# 在完整 RAG 中，这些 Document 往往来自“加载器 + 分割器”；本案例先用手写数据聚焦理解向量库存取流程\ntexts = [\n    \"通义千问是阿里巴巴研发的大语言模型。\",\n    \"Redis 是一个高性能的键值存储系统，支持向量检索。\",\n    \"LangChain 可以轻松集成各种大模型和向量数据库。\",\n]\ndocuments = [\n    Document(page_content=text, metadata={\"source\": \"manual\"}) for text in texts\n]\n\n# 3. 一次性写入 Redis：内部会对每个 Document 的 page_content 做向量化，并建立可检索索引\nvector_store = Redis.from_documents(\n    documents=documents,\n    embedding=embeddings,\n    redis_url=\"redis://localhost:26379\",\n    index_name=\"my_index11\",\n)\n\n# 4. 得到检索器：当你 invoke 查询文本时，LangChain 会先把问题向量化，再在库中做相似度检索\nretriever = vector_store.as_retriever(search_kwargs={\"k\": 2})\nresults = retriever.invoke(\"LangChain 和 Redis 怎么结合？\")\nfor res in results:\n    print(res.page_content)\n```\n\n运行后，你可以在 RedisInsight 里看到类似下图的结构：\n\n![RedisInsight 中查看写入的文档与向量](https://didilili.github.io/ai-agents-from-zero/images/18/18-6-1-1.jpg)\n\n看到这张图时，建议你重点理解：\n\n- `content` 一类字段是原始文本\n- `content_vector` 一类字段是 Embedding 后的向量\n- `source` 等字段是元数据\n\n也就是说，Redis 在这里保存的是一份“可检索的语义索引”，而不是只存了一组浮点数。",
-			"styleAttributes":{},
-			"x":-2640,
-			"y":-1361,
-			"width":480,
-			"height":260,
-			"color":"4"
-		},
-		{
-			"id":"8c32be985d27dfcd",
-			"type":"text",
-			"text":"除了 `langchain_community.vectorstores.Redis`，项目里还保留了另一套更贴近专门 Redis 集成包的写法：\n\n- `RedisConfig`\n- `RedisVectorStore`\n- `add_texts(...)`\n\n这个案例适合帮助你理解另一种常见思路：**先创建一个向量库实例，再持续往里面追加文本。**\n\n【案例源码】`案例与源码-2-LangChain框架/10-rag/RedisVectorStore.py`\n\n```python\n\"\"\"\n【案例】使用 langchain_redis 将文本写入 Redis 向量库（add_texts）\n\n对应教程章节：第 19 章 - RAG 检索增强生成 → 2.1.1 from_documents 与 add_texts；也可与第 18 章向量库写入案例对照阅读\n\n知识点速览：\n- 这个案例展示的是纯文本流驱动的入库路线：先创建 `RedisVectorStore`，再通过 `add_texts()` 把字符串列表写入向量库。\n- `add_texts(texts, metadata)` 会在内部调用 `embed_documents(texts)` 做批量向量化，然后把文本、向量和 metadata 一起写入 Redis。\n- 这条路线和 `from_documents(...)` 并不冲突：前者更适合你手里已经是纯文本列表，后者更适合你已经有 `Document` 列表。\n- 本例里额外手动执行了一次 `embed_documents`，目的是先观察“向量长什么样、维度是多少”；真正做存储时，这一步不是必须的。\n- 返回的 ids 可用于后续更新、删除或追踪；index_name 需要和后续检索端保持一致。\n\"\"\"\n\nfrom langchain_redis import RedisConfig, RedisVectorStore\nfrom langchain_community.embeddings import DashScopeEmbeddings\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\n# 1. 初始化嵌入模型\nembeddingsModel = DashScopeEmbeddings(\n    model=\"text-embedding-v3\", dashscope_api_key=os.getenv(\"aliQwen-api\")\n)\n\n# 2. 待写入的文本及（可选）元数据\ntexts = [\n    \"我喜欢吃苹果\",\n    \"苹果是我最喜欢吃的水果\",\n    \"我喜欢用苹果手机\",\n]\n\n\n# 批量转成向量：这里只是为了先观察向量维度和内容；真正写入时 add_texts 内部会再次完成向量化\nembeddings = embeddingsModel.embed_documents(texts)\nfor i, vec in enumerate(embeddings, 1):\n    print(f\"文本 {i}: {texts[i-1]}\")\n    print(f\"向量长度: {len(vec)}\")\n    print(f\"前5个向量值: {vec[:10]}\\n\")\n\n# 定义每条文本对应的元数据信息\n# metadata = [{\"segment_id\": \"1\"}, {\"segment_id\": \"2\"}, {\"segment_id\": \"3\"}]\n\n# 定义每条文本对应的元数据信息；真实 RAG 中这些 metadata 往往来自 Document.metadata，也可作为来源展示或过滤条件\nmetadata = [{\"segment_id\": str(i)} for i in range(1, len(texts) + 1)]\n\n# 3. Redis 连接与索引名（需与检索案例一致）\nconfig = RedisConfig(\n    index_name=\"newsgroups\",\n    redis_url=\"redis://localhost:26379\",\n)\n\n# 创建 Redis 向量存储实例：此时只是“连上库 + 指定索引配置”，还没真正写入文本；真正写入发生在 add_texts()\nvector_store = RedisVectorStore(embeddingsModel, config=config)\n\n# 4. 将文本与元数据写入向量库（add_texts 内部会调 embed_documents，无需先算向量）\nids = vector_store.add_texts(texts, metadata)\n\n# 打印前5个存储记录的ID\nprint(ids[0:5])\n\n\"\"\"\n【输出示例】\n文本 1: 我喜欢吃苹果\n向量长度: 1024\n前5个向量值: [-0.04062262922525406, 0.03663524612784386, -0.07420649379491806, 0.003861021716147661, -0.06338627636432648, -0.02864176034927368, -0.027855515480041504, 0.03684116527438164, -0.023493731394410133, -0.027892956510186195]\n\n文本 2: 苹果是我最喜欢吃的水果\n向量长度: 1024\n前5个向量值: [-0.03398064523935318, 0.04141449183225632, -0.06892527639865875, 0.005737593863159418, -0.06951850652694702, -0.04560413956642151, -0.04171110317111015, 0.04508506879210472, -0.04549290984869003, -0.017945043742656708]\n\n文本 3: 我喜欢用苹果手机\n向量长度: 1024\n前5个向量值: [-0.052530914545059204, 0.006213586777448654, -0.11318981647491455, -0.023480866104364395, -0.036481890827417374, -0.04383847862482071, 0.005418661516159773, 0.02874900959432125, 0.0019732017535716295, 0.01118539646267891]\n\n['newsgroups:01KKDZ5MRGBDPWJHDZZWH4W2Q6', 'newsgroups:01KKDZ5MRGBDPWJHDZZWH4W2Q7', 'newsgroups:01KKDZ5MRGBDPWJHDZZWH4W2Q8']\n\"\"\"\n```\n\n这个案例有几个学习重点：\n\n- `add_texts()` 适合写字符串列表\n- 每条文本可以带自己的 `metadata`\n- 返回的 `ids` 可用于后续删除、更新或追踪\n\n这类写法在真实项目里很常见，因为很多时候数据并不是一次性导入，而是：\n\n- 批量导入\n- 增量追加\n- 定时重建索引",
-			"styleAttributes":{},
-			"x":-2640,
-			"y":-1086,
-			"width":480,
-			"height":210,
-			"color":"4"
-		},
-		{
-			"id":"0d3404c7a0941738",
-			"type":"text",
-			"text":"这个案例和上一节是一组配套案例。它假设你已经写入过数据，然后再去做查询。\n\n核心动作是：\n\n- 连接已有的 `index_name`\n- 把查询文本向量化\n- 在 Redis 中找最相近的若干条文本\n- 返回 `(Document, score)` 结果\n\n【案例源码】`案例与源码-2-LangChain框架/10-rag/RedisVectorStore_SimilaritySearch.py`\n\n```\n\"\"\"\n【案例】在 Redis 向量库中做相似性检索（similarity_search_with_score）\n\n对应教程章节：第 19 章 - RAG 检索增强生成 → 2.1.3 再往后一步：检索案例和它们是什么关系；也可与第 18 章相似检索案例对照阅读\n\n知识点速览：\n- 这个案例对应的是 RAG 的检索阶段：前提是索引已经建好，现在要做的是“把相关内容查出来”。\n- 相似性检索的核心流程是：查询文本先向量化，再到向量库中找到与查询向量最接近的若干条记录。\n- `similarity_search_with_score(query, k)` 返回 `(Document, score)` 列表；很多实现里 score 更接近“距离”，通常越小越相似。\n- 代码里把 score 换算成 1 - score，主要是为了更符合初学者直觉；真实项目里应以具体向量库和距离度量定义为准。\n- 运行前需确保 Redis 中已有数据，例如先执行同目录下的 RedisVectorStore.py；`index_name`、`redis_url` 也必须保持一致。\n- 在完整 RAG 里，这一步通常不会直接把结果打印完就结束，而是会把查到的 `Document` 进一步组织进 Prompt，再交给 LLM 生成答案。\n\"\"\"\n\nfrom langchain_redis import RedisConfig, RedisVectorStore\nfrom langchain_community.embeddings import DashScopeEmbeddings\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\n# 1. 嵌入模型（与写入时一致，保证向量空间一致）；需在 .env 中配置 aliQwen-api\nembeddingsModel = DashScopeEmbeddings(\n    model=\"text-embedding-v3\", dashscope_api_key=os.getenv(\"aliQwen-api\")\n)\n\n# 2. 连接已有索引（与 RedisVectorStore.py 中 index_name、redis_url 一致）\nvector_store = RedisVectorStore(\n    embeddingsModel,\n    config=RedisConfig(index_name=\"newsgroups\", redis_url=\"redis://localhost:26379\"),\n)\n\n# 3. 查询文本 → 向量化 → 在库中做相似度检索；这里取前 3 条结果\nquery = \"我喜欢用什么手机\"\nresults = vector_store.similarity_search_with_score(query, k=3)\n\nprint(\"=== 查询结果 ===\")\nfor i, (doc, score) in enumerate(results, 1):\n    # 这里把“距离”近似换算成“相似度”只是为了展示更直观；工程里请以具体返回定义为准\n    similarity = 1 - score\n    print(f\"结果 {i}:\")\n    print(f\"内容: {doc.page_content}\")\n    print(f\"元数据: {doc.metadata}\")\n    print(f\"相似度: {similarity:.4f}\")\n\n\"\"\"\n【输出示例】\n=== 查询结果 ===\n结果 1:\n内容: 我喜欢用苹果手机\n元数据: {'segment_id': '3'}\n相似度: 0.8594\n结果 2:\n内容: 我喜欢用苹果手机\n元数据: {'segment_id': '3'}\n相似度: 0.8594\n结果 3:\n内容: 我喜欢吃苹果\n元数据: {'segment_id': '1'}\n相似度: 0.6610\n\"\"\"\n```\n\n这里需要先区分 `score` 的含义：\n\n**`similarity_search_with_score()` 返回的 `score`，在不少实现里表示“距离”，不一定是“越大越相似”的分数。**\n\n所以：\n\n- 有些场景下，`score` 越小反而表示越相似\n- 代码里把它换算成 `1 - score`，更多是为了课程演示时方便直觉理解\n- 实际项目中，要以当前向量库、距离度量方式和返回值定义为准\n\n如果后续要设置召回阈值，第一步不是直接套用某个分数，而是先确认这个 `score` 表示距离还是相似度。",
-			"styleAttributes":{},
-			"x":-2640,
-			"y":-846,
-			"width":480,
-			"height":304,
-			"color":"4"
-		},
-		{
-			"id":"809908495655538e",
-			"type":"text",
-			"text":"很多人在跑完第一个向量检索案例后，会误以为“检索 = 把问题转成向量，然后直接搜 top-k”。这条主线当然没错，但真实项目里，通常还会再叠加三类能力：\n\n- **元数据过滤（metadata filter）**：先用 `source`、`category`、时间范围、权限字段等条件缩小候选范围，再做向量检索。\n- **混合检索（hybrid retrieval）**：同时结合语义向量检索和关键词检索，或者结合不同类型的召回路径。\n- **重排序（rerank）**：先召回一批候选结果，再用更精细的模型或策略重新排序。\n\n三者各自解决的问题很清楚：\n\n- 过滤，解决“只在某个业务范围内找”\n- 混合，解决“既想看语义，也不想丢掉关键词命中”\n- 重排序，解决“已经找回来了，但顺序还不够好”\n\n其中“重排序”可以单独看一下。它并不是重新去全库里搜索，而是对**已经召回的一小批候选结果**做二次排序优化。很多系统里，向量检索负责第一阶段召回，reranker 负责第二阶段排序，这样往往能兼顾速度和效果。\n\n本章的 Redis 实战主要演示的是**稠密向量检索的第一阶段能力**。你后面在更完整的 RAG 系统里，如果发现“能搜到，但排序不够稳”或者“关键词信息丢了”，就可以优先从这三类增强手段入手。",
-			"styleAttributes":{},
-			"x":-2640,
-			"y":-506,
-			"width":480,
-			"height":300,
-			"color":"4"
-		},
-		{
 			"id":"a9a33d6298e69d3d",
 			"type":"text",
 			"text":"和微调相比，续训更接近预训练逻辑，通常使用的是**海量无标注文本**，而不是精心整理的“指令 - 答案”样本。",
@@ -1899,16 +1844,6 @@
 			"height":454
 		},
 		{
-			"id":"df90011ebd2dec87",
-			"type":"text",
-			"text":"# 本体论 Ontology",
-			"styleAttributes":{},
-			"x":-1327,
-			"y":-1484,
-			"width":260,
-			"height":60
-		},
-		{
 			"id":"53eb7f0b75c26c39",
 			"type":"text",
 			"text":"LLM 理解数据",
@@ -2221,6 +2156,71 @@
 			"y":3750,
 			"width":260,
 			"height":60
+		},
+		{
+			"id":"df90011ebd2dec87",
+			"type":"text",
+			"text":"# 本体论 Ontology",
+			"styleAttributes":{},
+			"x":-1400,
+			"y":-1524,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"4f957db8d05c56a8",
+			"type":"text",
+			"text":"它做的事情可以概括成：\n\n1. 先准备若干 `Document`（`page_content` + `metadata`，在完整 RAG 中常由加载器与切分器产生）\n2. 用 `DashScopeEmbeddings` 把 `page_content` 向量化\n3. 用 `Redis.from_documents(...)` 一次性写入 Redis\n4. 再通过 `as_retriever()` 生成检索器\n5. 对查询文本做相似度检索\n\n这个案例最值得初学者理解的地方是：\n\n- 向量库里存的不是孤零零的数字，而是和 `Document` 结构结合起来的内容\n- 检索出来的结果不是“向量本身”，而是对应的 `Document`\n- 这正是 RAG 后面能把检索结果塞回 Prompt 的基础\n\n【案例源码】`案例与源码-2-LangChain框架/09-embedding/EmbeddingStoreRedis.py`\n\n```python\n\"\"\"\n【案例】将 Document 列表向量化并写入 Redis（langchain_community）\n\n对应教程章节：第 18 章 - 向量数据库与 Embedding 实战 → 6.1 案例：把 Document 列表写入 Redis，再用检索器取回结果\n\n知识点速览：\n- 这是本章最贴近“向量库实战入口”的案例，演示的是：先准备 Document，再向量化，再写入 Redis，最后按相似度检索。\n- Redis.from_documents() 会自动读取每个 Document 的 page_content，调用 embedding 做向量化，并把原文、向量、metadata 一起写入 Redis。\n- as_retriever() 得到的是检索器；invoke(查询文本) 时，LangChain 会先把查询文本转成向量，再去库里找最相关的 Document。\n- 这个案例是 RAG 的底层能力演示，不包含文档加载器、文本分割器和“检索后交给大模型生成答案”的完整流程。\n- redis_url 和 index_name 要与本地环境一致；如果要复用已有索引，查询端也必须使用同一个 index_name。\n\"\"\"\n\n# pip install langchain-community dashscope redis redisvl\nimport os\nfrom langchain_community.embeddings import DashScopeEmbeddings\nfrom langchain_community.vectorstores import Redis\nfrom langchain_core.documents import Document\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\n# 1. 初始化嵌入模型\nembeddings = DashScopeEmbeddings(\n    model=\"text-embedding-v3\", dashscope_api_key=os.getenv(\"aliQwen-api\")\n)\n\n# 2. 构造 Document 列表：page_content 是正文，metadata 是附加信息\n# 在完整 RAG 中，这些 Document 往往来自“加载器 + 分割器”；本案例先用手写数据聚焦理解向量库存取流程\ntexts = [\n    \"通义千问是阿里巴巴研发的大语言模型。\",\n    \"Redis 是一个高性能的键值存储系统，支持向量检索。\",\n    \"LangChain 可以轻松集成各种大模型和向量数据库。\",\n]\ndocuments = [\n    Document(page_content=text, metadata={\"source\": \"manual\"}) for text in texts\n]\n\n# 3. 一次性写入 Redis：内部会对每个 Document 的 page_content 做向量化，并建立可检索索引\nvector_store = Redis.from_documents(\n    documents=documents,\n    embedding=embeddings,\n    redis_url=\"redis://localhost:26379\",\n    index_name=\"my_index11\",\n)\n\n# 4. 得到检索器：当你 invoke 查询文本时，LangChain 会先把问题向量化，再在库中做相似度检索\nretriever = vector_store.as_retriever(search_kwargs={\"k\": 2})\nresults = retriever.invoke(\"LangChain 和 Redis 怎么结合？\")\nfor res in results:\n    print(res.page_content)\n```\n\n运行后，你可以在 RedisInsight 里看到类似下图的结构：\n\n![RedisInsight 中查看写入的文档与向量](https://didilili.github.io/ai-agents-from-zero/images/18/18-6-1-1.jpg)\n\n看到这张图时，建议你重点理解：\n\n- `content` 一类字段是原始文本\n- `content_vector` 一类字段是 Embedding 后的向量\n- `source` 等字段是元数据\n\n也就是说，Redis 在这里保存的是一份“可检索的语义索引”，而不是只存了一组浮点数。",
+			"styleAttributes":{},
+			"x":-2800,
+			"y":-1234,
+			"width":480,
+			"height":260,
+			"color":"4"
+		},
+		{
+			"id":"8c32be985d27dfcd",
+			"type":"text",
+			"text":"除了 `langchain_community.vectorstores.Redis`，项目里还保留了另一套更贴近专门 Redis 集成包的写法：\n\n- `RedisConfig`\n- `RedisVectorStore`\n- `add_texts(...)`\n\n这个案例适合帮助你理解另一种常见思路：**先创建一个向量库实例，再持续往里面追加文本。**\n\n【案例源码】`案例与源码-2-LangChain框架/10-rag/RedisVectorStore.py`\n\n```python\n\"\"\"\n【案例】使用 langchain_redis 将文本写入 Redis 向量库（add_texts）\n\n对应教程章节：第 19 章 - RAG 检索增强生成 → 2.1.1 from_documents 与 add_texts；也可与第 18 章向量库写入案例对照阅读\n\n知识点速览：\n- 这个案例展示的是纯文本流驱动的入库路线：先创建 `RedisVectorStore`，再通过 `add_texts()` 把字符串列表写入向量库。\n- `add_texts(texts, metadata)` 会在内部调用 `embed_documents(texts)` 做批量向量化，然后把文本、向量和 metadata 一起写入 Redis。\n- 这条路线和 `from_documents(...)` 并不冲突：前者更适合你手里已经是纯文本列表，后者更适合你已经有 `Document` 列表。\n- 本例里额外手动执行了一次 `embed_documents`，目的是先观察“向量长什么样、维度是多少”；真正做存储时，这一步不是必须的。\n- 返回的 ids 可用于后续更新、删除或追踪；index_name 需要和后续检索端保持一致。\n\"\"\"\n\nfrom langchain_redis import RedisConfig, RedisVectorStore\nfrom langchain_community.embeddings import DashScopeEmbeddings\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\n# 1. 初始化嵌入模型\nembeddingsModel = DashScopeEmbeddings(\n    model=\"text-embedding-v3\", dashscope_api_key=os.getenv(\"aliQwen-api\")\n)\n\n# 2. 待写入的文本及（可选）元数据\ntexts = [\n    \"我喜欢吃苹果\",\n    \"苹果是我最喜欢吃的水果\",\n    \"我喜欢用苹果手机\",\n]\n\n\n# 批量转成向量：这里只是为了先观察向量维度和内容；真正写入时 add_texts 内部会再次完成向量化\nembeddings = embeddingsModel.embed_documents(texts)\nfor i, vec in enumerate(embeddings, 1):\n    print(f\"文本 {i}: {texts[i-1]}\")\n    print(f\"向量长度: {len(vec)}\")\n    print(f\"前5个向量值: {vec[:10]}\\n\")\n\n# 定义每条文本对应的元数据信息\n# metadata = [{\"segment_id\": \"1\"}, {\"segment_id\": \"2\"}, {\"segment_id\": \"3\"}]\n\n# 定义每条文本对应的元数据信息；真实 RAG 中这些 metadata 往往来自 Document.metadata，也可作为来源展示或过滤条件\nmetadata = [{\"segment_id\": str(i)} for i in range(1, len(texts) + 1)]\n\n# 3. Redis 连接与索引名（需与检索案例一致）\nconfig = RedisConfig(\n    index_name=\"newsgroups\",\n    redis_url=\"redis://localhost:26379\",\n)\n\n# 创建 Redis 向量存储实例：此时只是“连上库 + 指定索引配置”，还没真正写入文本；真正写入发生在 add_texts()\nvector_store = RedisVectorStore(embeddingsModel, config=config)\n\n# 4. 将文本与元数据写入向量库（add_texts 内部会调 embed_documents，无需先算向量）\nids = vector_store.add_texts(texts, metadata)\n\n# 打印前5个存储记录的ID\nprint(ids[0:5])\n\n\"\"\"\n【输出示例】\n文本 1: 我喜欢吃苹果\n向量长度: 1024\n前5个向量值: [-0.04062262922525406, 0.03663524612784386, -0.07420649379491806, 0.003861021716147661, -0.06338627636432648, -0.02864176034927368, -0.027855515480041504, 0.03684116527438164, -0.023493731394410133, -0.027892956510186195]\n\n文本 2: 苹果是我最喜欢吃的水果\n向量长度: 1024\n前5个向量值: [-0.03398064523935318, 0.04141449183225632, -0.06892527639865875, 0.005737593863159418, -0.06951850652694702, -0.04560413956642151, -0.04171110317111015, 0.04508506879210472, -0.04549290984869003, -0.017945043742656708]\n\n文本 3: 我喜欢用苹果手机\n向量长度: 1024\n前5个向量值: [-0.052530914545059204, 0.006213586777448654, -0.11318981647491455, -0.023480866104364395, -0.036481890827417374, -0.04383847862482071, 0.005418661516159773, 0.02874900959432125, 0.0019732017535716295, 0.01118539646267891]\n\n['newsgroups:01KKDZ5MRGBDPWJHDZZWH4W2Q6', 'newsgroups:01KKDZ5MRGBDPWJHDZZWH4W2Q7', 'newsgroups:01KKDZ5MRGBDPWJHDZZWH4W2Q8']\n\"\"\"\n```\n\n这个案例有几个学习重点：\n\n- `add_texts()` 适合写字符串列表\n- 每条文本可以带自己的 `metadata`\n- 返回的 `ids` 可用于后续删除、更新或追踪\n\n这类写法在真实项目里很常见，因为很多时候数据并不是一次性导入，而是：\n\n- 批量导入\n- 增量追加\n- 定时重建索引",
+			"styleAttributes":{},
+			"x":-2800,
+			"y":-959,
+			"width":480,
+			"height":210,
+			"color":"4"
+		},
+		{
+			"id":"0d3404c7a0941738",
+			"type":"text",
+			"text":"这个案例和上一节是一组配套案例。它假设你已经写入过数据，然后再去做查询。\n\n核心动作是：\n\n- 连接已有的 `index_name`\n- 把查询文本向量化\n- 在 Redis 中找最相近的若干条文本\n- 返回 `(Document, score)` 结果\n\n【案例源码】`案例与源码-2-LangChain框架/10-rag/RedisVectorStore_SimilaritySearch.py`\n\n```\n\"\"\"\n【案例】在 Redis 向量库中做相似性检索（similarity_search_with_score）\n\n对应教程章节：第 19 章 - RAG 检索增强生成 → 2.1.3 再往后一步：检索案例和它们是什么关系；也可与第 18 章相似检索案例对照阅读\n\n知识点速览：\n- 这个案例对应的是 RAG 的检索阶段：前提是索引已经建好，现在要做的是“把相关内容查出来”。\n- 相似性检索的核心流程是：查询文本先向量化，再到向量库中找到与查询向量最接近的若干条记录。\n- `similarity_search_with_score(query, k)` 返回 `(Document, score)` 列表；很多实现里 score 更接近“距离”，通常越小越相似。\n- 代码里把 score 换算成 1 - score，主要是为了更符合初学者直觉；真实项目里应以具体向量库和距离度量定义为准。\n- 运行前需确保 Redis 中已有数据，例如先执行同目录下的 RedisVectorStore.py；`index_name`、`redis_url` 也必须保持一致。\n- 在完整 RAG 里，这一步通常不会直接把结果打印完就结束，而是会把查到的 `Document` 进一步组织进 Prompt，再交给 LLM 生成答案。\n\"\"\"\n\nfrom langchain_redis import RedisConfig, RedisVectorStore\nfrom langchain_community.embeddings import DashScopeEmbeddings\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\n# 1. 嵌入模型（与写入时一致，保证向量空间一致）；需在 .env 中配置 aliQwen-api\nembeddingsModel = DashScopeEmbeddings(\n    model=\"text-embedding-v3\", dashscope_api_key=os.getenv(\"aliQwen-api\")\n)\n\n# 2. 连接已有索引（与 RedisVectorStore.py 中 index_name、redis_url 一致）\nvector_store = RedisVectorStore(\n    embeddingsModel,\n    config=RedisConfig(index_name=\"newsgroups\", redis_url=\"redis://localhost:26379\"),\n)\n\n# 3. 查询文本 → 向量化 → 在库中做相似度检索；这里取前 3 条结果\nquery = \"我喜欢用什么手机\"\nresults = vector_store.similarity_search_with_score(query, k=3)\n\nprint(\"=== 查询结果 ===\")\nfor i, (doc, score) in enumerate(results, 1):\n    # 这里把“距离”近似换算成“相似度”只是为了展示更直观；工程里请以具体返回定义为准\n    similarity = 1 - score\n    print(f\"结果 {i}:\")\n    print(f\"内容: {doc.page_content}\")\n    print(f\"元数据: {doc.metadata}\")\n    print(f\"相似度: {similarity:.4f}\")\n\n\"\"\"\n【输出示例】\n=== 查询结果 ===\n结果 1:\n内容: 我喜欢用苹果手机\n元数据: {'segment_id': '3'}\n相似度: 0.8594\n结果 2:\n内容: 我喜欢用苹果手机\n元数据: {'segment_id': '3'}\n相似度: 0.8594\n结果 3:\n内容: 我喜欢吃苹果\n元数据: {'segment_id': '1'}\n相似度: 0.6610\n\"\"\"\n```\n\n这里需要先区分 `score` 的含义：\n\n**`similarity_search_with_score()` 返回的 `score`，在不少实现里表示“距离”，不一定是“越大越相似”的分数。**\n\n所以：\n\n- 有些场景下，`score` 越小反而表示越相似\n- 代码里把它换算成 `1 - score`，更多是为了课程演示时方便直觉理解\n- 实际项目中，要以当前向量库、距离度量方式和返回值定义为准\n\n如果后续要设置召回阈值，第一步不是直接套用某个分数，而是先确认这个 `score` 表示距离还是相似度。",
+			"styleAttributes":{},
+			"x":-2800,
+			"y":-719,
+			"width":480,
+			"height":304,
+			"color":"4"
+		},
+		{
+			"id":"809908495655538e",
+			"type":"text",
+			"text":"很多人在跑完第一个向量检索案例后，会误以为“检索 = 把问题转成向量，然后直接搜 top-k”。这条主线当然没错，但真实项目里，通常还会再叠加三类能力：\n\n- **元数据过滤（metadata filter）**：先用 `source`、`category`、时间范围、权限字段等条件缩小候选范围，再做向量检索。\n- **混合检索（hybrid retrieval）**：同时结合语义向量检索和关键词检索，或者结合不同类型的召回路径。\n- **重排序（rerank）**：先召回一批候选结果，再用更精细的模型或策略重新排序。\n\n三者各自解决的问题很清楚：\n\n- 过滤，解决“只在某个业务范围内找”\n- 混合，解决“既想看语义，也不想丢掉关键词命中”\n- 重排序，解决“已经找回来了，但顺序还不够好”\n\n其中“重排序”可以单独看一下。它并不是重新去全库里搜索，而是对**已经召回的一小批候选结果**做二次排序优化。很多系统里，向量检索负责第一阶段召回，reranker 负责第二阶段排序，这样往往能兼顾速度和效果。\n\n本章的 Redis 实战主要演示的是**稠密向量检索的第一阶段能力**。你后面在更完整的 RAG 系统里，如果发现“能搜到，但排序不够稳”或者“关键词信息丢了”，就可以优先从这三类增强手段入手。",
+			"styleAttributes":{},
+			"x":-2800,
+			"y":-379,
+			"width":480,
+			"height":300,
+			"color":"4"
+		},
+		{
+			"id":"c9d8343c94d77ab9",
+			"type":"text",
+			"text":"这两个方法都能“把内容写入向量库”，但适合的场景不完全一样：\n\n|方法|更适合什么场景|直观理解|\n|---|---|---|\n|`from_documents(...)`|你手里已经有一批 `Document` 对象，想一次性建库|更像“一步到位建索引”|\n|`add_texts(...)`|你有字符串列表，或想持续追加数据|更像“在已有向量库上增量写入”|\n\n初学阶段你不用纠结谁绝对更高级，只要知道：\n\n- 它们都在做“文本向量化 + 写入向量库”\n- 区别主要是入参结构和工程组织方式",
+			"styleAttributes":{},
+			"x":-2800,
+			"y":-59,
+			"width":480,
+			"height":320,
+			"color":"4"
 		}
 	],
 	"edges":[
