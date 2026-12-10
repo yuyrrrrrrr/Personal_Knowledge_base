@@ -8,37 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "602e614dceb1626f",
-            "type": "leaf",
-            "state": {
-              "type": "canvas",
-              "state": {
-                "file": "LLM/2-Source/8-Agent/Agent.canvas",
-                "viewState": {
-                  "x": 1996.7820629574449,
-                  "y": 2906.3924391041455,
-                  "zoom": -1.333333333333333
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "Agent"
-            }
-          },
-          {
             "id": "ddda6d0e3773ea85",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "LLM/2-Source/8-Agent/RAG/RAG.canvas",
-                "viewState": {
-                  "x": 1188.178091163808,
-                  "y": -227.24484069085926,
-                  "zoom": -0.8511993385932937
-                }
+                "file": "Article/AI感悟/学习开源或新项目方法.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "RAG"
+              "icon": "lucide-file",
+              "title": "学习开源或新项目方法"
             }
           }
         ]
@@ -103,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5,
-    "collapsed": true
+    "width": 255.5
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -222,16 +201,18 @@
       "bases:新建数据库": false
     }
   },
-  "active": "602e614dceb1626f",
+  "active": "ddda6d0e3773ea85",
   "lastOpenFiles": [
-    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
+    "LLM/2-Source/8-Agent/Agent.canvas",
+    "Article/AI感悟/学习开源或新项目方法.md",
     "LLM/2-Source/8-Agent/RAG/RAG.canvas",
+    "Article/AI技巧/浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？.md",
+    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "Article/AI感悟/这 3 年 AI Agent 到底进化了啥？万字大白话，一次讲透！.md",
     "Article/AI感悟/AI遍地跑的今天，《人月神话》还成立吗？.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/3-手搓 Mini-Transformer.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/1-Transformer.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/2-手搓 Mini Transformer前需要了解的编码器和解码器.md",
-    "LLM/2-Source/8-Agent/Agent.canvas",
     "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "AI编程规范.md",
@@ -252,8 +233,6 @@
     "Article/AI技巧/玩具 Demo 到稳定交付：个人开发者的 3 条 AI 编程工程铁律.md",
     "Article/AI感悟/刷了 6800 份 AI 岗位招聘要求，发现企业更看重这些能力！.md",
     "Article/AI技巧/你的游戏本身就是 Harness：如何让 AI Agent 读懂游戏并高速迭代？（译文）.md",
-    "Article/AI技巧/从设计系统到 42 个编辑命令：让工具、设计师与设计流程共同构建 QuireKit 的原生 AI PPT.md",
-    "Article/AI技巧/开发者低估了AI的能力！Claude工程负责人：用旧方法指挥Agent，开发者们反倒成了“传送带”.md",
     "Article/AI技巧",
     "Article/AI感悟",
     "业务与项目.canvas",
