@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Article/AI技巧/Harness 标准化后，工程师还需要做哪些工程设计和决策.md",
+                "file": "Article/AI技巧/Agent改了40个文件你才发现？用Harness Hook把止损写进架构.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Harness 标准化后，工程师还需要做哪些工程设计和决策"
+              "title": "Agent改了40个文件你才发现？用Harness Hook把止损写进架构"
             }
           }
         ]
@@ -204,6 +204,7 @@
   "active": "0e1a39270e608f99",
   "lastOpenFiles": [
     "Article/AI技巧/Harness 标准化后，工程师还需要做哪些工程设计和决策.md",
+    "Article/AI技巧/Agent改了40个文件你才发现？用Harness Hook把止损写进架构.md",
     "LLM/2-Source/8-Agent/RAG/TCM-RAG.canvas",
     "Article/AI感悟/学习开源或新项目方法.md",
     "LLM/2-Source/8-Agent/Agent.canvas",
@@ -234,7 +235,6 @@
     "Article/AI感悟/如何阅读代码：一篇关于代码阅读方法的文章翻译.md",
     "Article/AI技巧/玩具 Demo 到稳定交付：个人开发者的 3 条 AI 编程工程铁律.md",
     "Article/AI感悟/刷了 6800 份 AI 岗位招聘要求，发现企业更看重这些能力！.md",
-    "Article/AI技巧/你的游戏本身就是 Harness：如何让 AI Agent 读懂游戏并高速迭代？（译文）.md",
     "Article/AI技巧",
     "Article/AI感悟",
     "业务与项目.canvas",
