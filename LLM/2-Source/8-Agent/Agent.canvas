@@ -1205,7 +1205,7 @@
 			"x":1927,
 			"y":-673,
 			"width":330,
-			"height":140,
+			"height":233,
 			"color":"1"
 		},
 		{
@@ -1608,16 +1608,6 @@
 			"height":149
 		},
 		{"id":"01cb5dee2ae0d59d","type":"file","file":"image/Pasted image 20261119171112.png","x":-3285,"y":-278,"width":400,"height":314},
-		{
-			"id":"251e70eea6bec577",
-			"type":"text",
-			"text":"|维度|**AutoGen**|**AgentScope**|**CAMEL**|**LangGraph**|\n|---|---|---|---|---|\n|**控制方式**|对话驱动，Agent**自发**决定下一步|消息路由 + 生命周期管理，**半结构化**控制|初始提示 + 角色协议，**固定模式**（指导者-执行者）|**显式状态机**，开发者定义节点与边的跳转|\n|**状态管理**|**弱**：依赖对话上下文，长对话易失焦|**中**：提供存储抽象，支持分布式状态管理|**极简**：仅关注当前任务对齐的上下文|**强**：内置Checkpointer，支持断点续传、回滚与time-travel[](https://cloud.tencent.com.cn/developer/article/2669652#3)|\n|**人工介入**|通过对话中断或手动触发，较灵活|工具化UI组件支持|**较弱**，设计初衷是高度自动化的角色模拟|**原生级**：可在边上设置中断，人工修改状态后继续|\n|**扩展性**|中等，适合中小规模协同|**极高**：原生分布式，支持大规模Agent模拟|**低**：主要针对2–3个Agent的深度协作|高，适合复杂业务逻辑分支|\n|**学习曲线**|**低**：几行代码即可启动群聊|中：需理解消息传递机制与配置|**极低**：主要通过配置Prompt模板|**高**：需消化图论、Reducer与状态转换逻辑[](https://cloud.tencent.com.cn/developer/article/2669652#3)|\n|**核心抽象**|ConversableAgent（对话驱动）|Message / Actor（消息驱动）|Role-Playing（角色扮演驱动）|StateGraph（图/状态机驱动）|",
-			"styleAttributes":{},
-			"x":-2885,
-			"y":-108,
-			"width":605,
-			"height":299
-		},
 		{
 			"id":"8a00d61f7370f8ed",
 			"type":"text",
@@ -3125,46 +3115,6 @@
 		{"id":"81e0b39ec36bcc2a","type":"text","text":"API 服务","x":-1466,"y":803,"width":250,"height":60,"color":"4"},
 		{"id":"6050b9df736d9415","type":"text","text":"Web 应用集成","x":-1466,"y":895,"width":250,"height":60,"color":"4"},
 		{"id":"39eceeed866b87b6","type":"text","text":"监控和日志","x":-1466,"y":987,"width":250,"height":60,"color":"4"},
-		{
-			"id":"32e23dfbc1752a6b",
-			"type":"text",
-			"text":"LangChain (基础组件库)：扮演“积木”的角色。它提供了构建LLM应用所需的基础模块，如模型封装、工具调用、记忆管理等。它是许多上层框架（包括LangGraph）的基础。",
-			"styleAttributes":{},
-			"x":-2438,
-			"y":-1965,
-			"width":310,
-			"height":152
-		},
-		{
-			"id":"5ab57cea04fde959",
-			"type":"text",
-			"text":"- **AutoGPT (自主Agent先驱)**：一个**概念验证原型**。它展示了AI可以**自主**拆解目标、调用工具（如搜索、读写文件）来完成任务，是“自主Agent”理念的早期代表。",
-			"styleAttributes":{},
-			"x":-2460,
-			"y":-1780,
-			"width":312,
-			"height":158
-		},
-		{
-			"id":"73f2682a10a1e2f5",
-			"type":"text",
-			"text":"- **BabyAGI (自主任务管理)**：另一个**自主Agent的早期实践**。它通过任务优先级队列等机制，实现了任务的自动分解和执行，探索了Agent自我管理的可能性。",
-			"styleAttributes":{},
-			"x":-2490,
-			"y":-1602,
-			"width":362,
-			"height":128
-		},
-		{
-			"id":"370a969e6a529723",
-			"type":"text",
-			"text":"- **LangGraph (LangChain生态的编排层)**：它同时出现在两组中，正说明了它的桥梁作用。当LangChain的线性“链 (Chain)”不足以表达复杂逻辑时，LangGraph用**图 (Graph)** 提供了更强大的编排能力，是LangChain生态的演进方向。",
-			"styleAttributes":{},
-			"x":-2490,
-			"y":-1444,
-			"width":412,
-			"height":154
-		},
 		{"id":"a61599092b4da275","type":"file","file":"image/Pasted image 20261122111003.png","x":25,"y":3293,"width":1400,"height":640},
 		{"id":"2a30e79442ede1e8","type":"text","text":"短期记忆","x":1870,"y":3941,"width":250,"height":60,"color":"2"},
 		{"id":"4751310371080e1b","type":"text","text":"记忆系统 Memory","x":1300,"y":4033,"width":250,"height":60,"color":"2"},
@@ -3548,6 +3498,56 @@
 			"y":1975,
 			"width":900,
 			"height":1245
+		},
+		{
+			"id":"251e70eea6bec577",
+			"type":"text",
+			"text":"|维度|**AutoGen**|**AgentScope**|**CAMEL**|**LangGraph**|\n|---|---|---|---|---|\n|**控制方式**|对话驱动，Agent**自发**决定下一步|消息路由 + 生命周期管理，**半结构化**控制|初始提示 + 角色协议，**固定模式**（指导者-执行者）|**显式状态机**，开发者定义节点与边的跳转|\n|**状态管理**|**弱**：依赖对话上下文，长对话易失焦|**中**：提供存储抽象，支持分布式状态管理|**极简**：仅关注当前任务对齐的上下文|**强**：内置Checkpointer，支持断点续传、回滚与time-travel[](https://cloud.tencent.com.cn/developer/article/2669652#3)|\n|**人工介入**|通过对话中断或手动触发，较灵活|工具化UI组件支持|**较弱**，设计初衷是高度自动化的角色模拟|**原生级**：可在边上设置中断，人工修改状态后继续|\n|**扩展性**|中等，适合中小规模协同|**极高**：原生分布式，支持大规模Agent模拟|**低**：主要针对2–3个Agent的深度协作|高，适合复杂业务逻辑分支|\n|**学习曲线**|**低**：几行代码即可启动群聊|中：需理解消息传递机制与配置|**极低**：主要通过配置Prompt模板|**高**：需消化图论、Reducer与状态转换逻辑[](https://cloud.tencent.com.cn/developer/article/2669652#3)|\n|**核心抽象**|ConversableAgent（对话驱动）|Message / Actor（消息驱动）|Role-Playing（角色扮演驱动）|StateGraph（图/状态机驱动）|",
+			"styleAttributes":{},
+			"x":-2884,
+			"y":-123,
+			"width":605,
+			"height":299
+		},
+		{
+			"id":"370a969e6a529723",
+			"type":"text",
+			"text":"- **LangGraph (LangChain生态的编排层)**：它同时出现在两组中，正说明了它的桥梁作用。当LangChain的线性“链 (Chain)”不足以表达复杂逻辑时，LangGraph用**图 (Graph)** 提供了更强大的编排能力，是LangChain生态的演进方向。",
+			"styleAttributes":{},
+			"x":-2560,
+			"y":-1459,
+			"width":412,
+			"height":154
+		},
+		{
+			"id":"73f2682a10a1e2f5",
+			"type":"text",
+			"text":"- **BabyAGI (自主任务管理)**：另一个**自主Agent的早期实践**。它通过任务优先级队列等机制，实现了任务的自动分解和执行，探索了Agent自我管理的可能性。",
+			"styleAttributes":{},
+			"x":-2560,
+			"y":-1613,
+			"width":414,
+			"height":128
+		},
+		{
+			"id":"5ab57cea04fde959",
+			"type":"text",
+			"text":"- **AutoGPT (自主Agent先驱)**：一个**概念验证原型**。它展示了AI可以**自主**拆解目标、调用工具（如搜索、读写文件）来完成任务，是“自主Agent”理念的早期代表。",
+			"styleAttributes":{},
+			"x":-2560,
+			"y":-1775,
+			"width":412,
+			"height":132
+		},
+		{
+			"id":"32e23dfbc1752a6b",
+			"type":"text",
+			"text":"LangChain (基础组件库)：扮演“积木”的角色。它提供了构建LLM应用所需的基础模块，如模型封装、工具调用、记忆管理等。它是许多上层框架（包括LangGraph）的基础。",
+			"styleAttributes":{},
+			"x":-2560,
+			"y":-1935,
+			"width":412,
+			"height":112
 		}
 	],
 	"edges":[
