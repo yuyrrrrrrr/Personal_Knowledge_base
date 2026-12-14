@@ -15,9 +15,9 @@
               "state": {
                 "file": "LLM/2-Source/8-Agent/Agent.canvas",
                 "viewState": {
-                  "x": -626.985546893988,
-                  "y": 4740.5982118692955,
-                  "zoom": -3.6666666666666665
+                  "x": 2037.054702715678,
+                  "y": 4041.0659183874186,
+                  "zoom": -1.1102230246251565e-16
                 }
               },
               "icon": "lucide-layout-dashboard",
@@ -86,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5
+    "width": 255.5,
+    "collapsed": true
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -206,8 +207,11 @@
   },
   "active": "4b21553159d48d5f",
   "lastOpenFiles": [
-    "Article/AI感悟/这 3 年 AI Agent 到底进化了啥？万字大白话，一次讲透！.md",
+    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
     "LLM/2-Source/8-Agent/Agent.canvas",
+    "AI编程规范.md",
+    "AI工作使用法则.md",
+    "Article/AI感悟/这 3 年 AI Agent 到底进化了啥？万字大白话，一次讲透！.md",
     "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "LLM/2-Source/8-Agent/WorkFlow.canvas",
@@ -217,14 +221,12 @@
     "Article/AI技巧/Harness 标准化后，工程师还需要做哪些工程设计和决策.md",
     "LLM/2-Source/8-Agent/RAG/TCM-RAG.canvas",
     "Article/AI感悟/学习开源或新项目方法.md",
-    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
     "Article/AI技巧/浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？.md",
     "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "Article/AI感悟/AI遍地跑的今天，《人月神话》还成立吗？.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/3-手搓 Mini-Transformer.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/1-Transformer.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/2-手搓 Mini Transformer前需要了解的编码器和解码器.md",
-    "AI编程规范.md",
     "AI使用法则.md",
     "AI开发使用法则.md",
     "Article/AI技巧/把 AI 训成原始人就能省 65% Token 费？扒一扒 GitHub 趋势榜这个十万星的神奇项目.md",
@@ -239,7 +241,6 @@
     "Article/AI技巧/学习开源项目时我们应该画哪些图？.md",
     "Article/AI感悟/吴恩达斯坦福对谈：关于 AI Agent 和工程师未来的 5 个判断.md",
     "Article/AI感悟/如何阅读代码：一篇关于代码阅读方法的文章翻译.md",
-    "Article/AI技巧/玩具 Demo 到稳定交付：个人开发者的 3 条 AI 编程工程铁律.md",
     "Article/AI技巧",
     "Article/AI感悟",
     "业务与项目.canvas",
