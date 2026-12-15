@@ -162,7 +162,7 @@ asyncio.run(main())
 
 【案例源码】`案例与源码-2-LangChain框架/11-mcp/McpServer.py`
 
-```
+```python
 """
 【案例】本地 MCP 天气服务端（极简实现，无 FastMCP 依赖）
 
@@ -287,7 +287,7 @@ if __name__ == "__main__":
 
 【案例源码】`案例与源码-2-LangChain框架/11-mcp/McpServerByFastMCP.py`
 
-```
+```python
 """
 【案例】使用 FastMCP 官方库搭建 MCP 服务端（工具 / 资源 / 提示词）
 
@@ -374,7 +374,7 @@ if __name__ == "__main__":
 
 【案例源码】`案例与源码-2-LangChain框架/11-mcp/McpServerWeatherByFastMCP.py`
 
-```
+```python
 """
 【案例】用 FastMCP 实现天气查询 MCP 服务（SSE + 指定 host/port）
 
@@ -445,7 +445,7 @@ if __name__ == "__main__":
 
 【配置文件】`案例与源码-2-LangChain框架/11-mcp/mcp.json`
 
-```
+```json
 {
   "mcpServers": {
     "weather": {
@@ -495,7 +495,7 @@ if __name__ == "__main__":
 
 【案例源码】`案例与源码-2-LangChain框架/11-mcp/McpClient.py`
 
-```
+```python
 """
 【案例】本地 MCP 天气客户端（直接调用服务端已注册工具）
 
@@ -656,7 +656,7 @@ if __name__ == "__main__":
 
 【案例源码】`案例与源码-2-LangChain框架/11-mcp/McpClientAgent.py`
 
-```
+```python
 """
 【案例】基于 mcp.json + LangChain Agent 的 MCP 客户端（LLM + MCP 工具）
 

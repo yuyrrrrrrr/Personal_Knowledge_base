@@ -451,39 +451,6 @@
 			"color":"2"
 		},
 		{
-			"id":"0c924bbeeed651a6",
-			"type":"text",
-			"text":"- **需要外部知识的任务**：如查询实时信息（天气、新闻、股价）、搜索专业领域的知识等。",
-			"styleAttributes":{},
-			"x":3230,
-			"y":1056,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
-			"id":"9eded62c9bef325a",
-			"type":"text",
-			"text":"- **需要精确计算的任务**：将数学问题交给计算器工具，避免LLM的计算错误。",
-			"styleAttributes":{},
-			"x":3230,
-			"y":1112,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
-			"id":"22486ac45b1e3046",
-			"type":"text",
-			"text":"- **需要与API交互的任务**：如操作数据库、调用某个服务的API来完成特定功能。",
-			"styleAttributes":{},
-			"x":3230,
-			"y":1172,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
 			"id":"29054043b1f29035",
 			"type":"text",
 			"text":"在短路径有效",
@@ -3135,17 +3102,6 @@
 		{"id":"d8b19b288400a0be","type":"text","text":"工具调用 Tool Calling","x":1439,"y":3392,"width":250,"height":60,"color":"2"},
 		{"id":"aa2ca2cfdc69083a","type":"file","file":"LLM/2-Source/8-Agent/Agent_learn/3-Tool Use.md","x":1494,"y":2965,"width":400,"height":400,"color":"2"},
 		{
-			"id":"c3cdcce0471ed9fc",
-			"type":"text",
-			"text":"```python\nfrom serpapi import SerpApiClient \n\ndef search(query: str) -> str: \n\t\"\"\" 一个基于SerpApi的实战网页搜索引擎工具。 它会智能地解析搜索结果，优先返回直接答案或知识图谱信息。 \"\"\" \n\tprint(f\"🔍 正在执行 [SerpApi] 网页搜索: {query}\") \n\ttry: \n\t\tapi_key = os.getenv(\"SERPAPI_API_KEY\") \n\t\tif not api_key: \n\t\t\treturn \"错误:SERPAPI_API_KEY 未在 .env 文件中配置。\" \n\t\t\t\n\t\tparams = { \n\t\t\t\"engine\": \"google\",\n\t\t\t\"q\": query, \n\t\t\t\"api_key\": api_key, \n\t\t\t\"gl\": \"cn\", # 国家代码 \n\t\t\t\"hl\": \"zh-cn\", # 语言代码 \n\t\t} \n\t\t\n\t\t\n\t\tclient = SerpApiClient(params) \n\t\tresults = client.get_dict() \n\t\t\n\t\t# 智能解析:优先寻找最直接的答案 \n\t\tif \"answer_box_list\" in results: \n\t\t\treturn \"\\n\".join(results[\"answer_box_list\"]) \n\t\tif \"answer_box\" in results and \"answer\" in results[\"answer_box\"]: \n\t\t\treturn results[\"answer_box\"][\"answer\"] \n\t\tif \"knowledge_graph\" in results and \"description\" in results[\"knowledge_graph\"]: \n\t\t\treturn results[\"knowledge_graph\"][\"description\"] \n\t\tif \"organic_results\" in results and results[\"organic_results\"]: \n\t\t\t# 如果没有直接答案，则返回前三个有机结果的摘要 \n\t\t\tsnippets = [ \n\t\t\t\tf\"[{i+1}] {res.get('title', '')}\\n{res.get('snippet', '')}\" \n\t\t\t\tfor i, res in enumerate(results[\"organic_results\"][:3]) \n\t\t\t] \n\t\t\treturn \"\\n\\n\".join(snippets) \n\t\t\t\n\t\treturn f\"对不起，没有找到关于 '{query}' 的信息。\" \n\t\t\n\texcept Exception as e: \n\t\treturn f\"搜索时发生错误: {e}\"\n```\n在上述代码中，首先会检查是否存在 `answer_box`（Google的答案摘要框）或 `knowledge_graph`（知识图谱）等信息，如果存在，就直接返回这些最精确的答案。如果不存在，它才会退而求其次，返回前三个常规搜索结果的摘要。这种“智能解析”能为LLM提供质量更高的信息输入。",
-			"styleAttributes":{},
-			"x":3790,
-			"y":3016,
-			"width":660,
-			"height":220,
-			"color":"2"
-		},
-		{
 			"id":"3e6a4101db5e6855",
 			"type":"text",
 			"text":"实现搜索工具的核心逻辑\n回答关于“华为最新手机”的问题，我们需要为智能体提供一个网页搜索工具。在这里我们选用 **SerpApi**，它通过API提供结构化的Google搜索结果，能直接返回“答案摘要框”或精确的知识图谱信息。\n先导包如:\npip install google-search-results\n一个良好定义的工具应包含以下三个核心要素：\n\n1. **名称 (Name)**： 一个简洁、唯一的标识符，供智能体在 `Action` 中调用，例如 `Search`。\n2. **描述 (Description)**： 一段清晰的自然语言描述，说明这个工具的用途。**这是整个机制中最关键的部分**，因为大语言模型会依赖这段描述来判断何时使用哪个工具。\n3. **执行逻辑 (Execution Logic)**： 真正执行任务的函数或方法。",
@@ -3186,7 +3142,7 @@
 			"x":1480,
 			"y":3560,
 			"width":280,
-			"height":180,
+			"height":160,
 			"color":"2"
 		},
 		{
@@ -3243,17 +3199,6 @@
 			"width":188,
 			"height":60,
 			"color":"1"
-		},
-		{
-			"id":"173b58ba77248170",
-			"type":"text",
-			"text":"测试\n\n现在，我们将 `search` 工具注册到 `ToolExecutor` 中，并模拟一次调用，以验证整个流程是否正常工作。\n```python\n# --- 工具初始化与使用示例 ---\nif __name__ == '__main__':\n    # 1. 初始化工具执行器\n    toolExecutor = ToolExecutor()\n\n    # 2. 注册我们的实战搜索工具\n    search_description = \"一个网页搜索引擎。当你需要回答关于时事、事实以及在你的知识库中找不到的信息时，应使用此工具。\"\n    toolExecutor.registerTool(\"Search\", search_description, search)\n    \n    # 3. 打印可用的工具\n    print(\"\\n--- 可用的工具 ---\")\n    print(toolExecutor.getAvailableTools())\n\n    # 4. 智能体的Action调用，这次我们问一个实时性的问题\n    print(\"\\n--- 执行 Action: Search['英伟达最新的GPU型号是什么'] ---\")\n    tool_name = \"Search\"\n    tool_input = \"英伟达最新的GPU型号是什么\"\n\n    tool_function = toolExecutor.getTool(tool_name)\n    if tool_function:\n        observation = tool_function(tool_input)\n        print(\"--- 观察 (Observation) ---\")\n        print(observation)\n    else:\n        print(f\"错误:未找到名为 '{tool_name}' 的工具。\")\n        \n>>>\n工具 'Search' 已注册。\n\n--- 可用的工具 ---\n- Search: 一个网页搜索引擎。当你需要回答关于时事、事实以及在你的知识库中找不到的信息时，应使用此工具。\n\n--- 执行 Action: Search['英伟达最新的GPU型号是什么'] ---\n🔍 正在执行 [SerpApi] 网页搜索: 英伟达最新的GPU型号是什么\n--- 观察 (Observation) ---\n[1] GeForce RTX 50 系列显卡\nGeForce RTX™ 50 系列GPU 搭载NVIDIA Blackwell 架构，为游戏玩家和创作者带来全新玩法。RTX 50 系列具备强大的AI 算力，带来升级体验和更逼真的画面。\n\n[2] 比较GeForce 系列最新一代显卡和前代显卡\n比较最新一代RTX 30 系列显卡和前代的RTX 20 系列、GTX 10 和900 系列显卡。查看规格、功能、技术支持等内容。\n\n[3] GeForce 显卡| NVIDIA\nDRIVE AGX. 强大的车载计算能力，适用于AI 驱动的智能汽车系统 · Clara AGX. 适用于创新型医疗设备和成像的AI 计算. 游戏和创作. GeForce. 探索显卡、游戏解决方案、AI ...\n```\n至此，我们已经为智能体配备了连接真实世界互联网的`Search`工具，为后续的ReAct循环提供了坚实的基础。",
-			"styleAttributes":{},
-			"x":4550,
-			"y":3016,
-			"width":560,
-			"height":220,
-			"color":"2"
 		},
 		{
 			"id":"881313a3e8d68887",
@@ -3536,19 +3481,85 @@
 			"width":412,
 			"height":112
 		},
+		{"id":"651c31d1db4947fd","type":"file","file":"image/Pasted image 20261113100556.png","x":2342,"y":730,"width":490,"height":245,"color":"2"},
+		{"id":"f604ab5dafa469df","type":"file","file":"image/Pasted image 20261113095829.png","x":1518,"y":730,"width":444,"height":250,"color":"2"},
+		{
+			"id":"cf5f63c6a49e5dc2",
+			"type":"text",
+			"text":"Google AP2支付协议",
+			"styleAttributes":{},
+			"x":1790,
+			"y":2020,
+			"width":250,
+			"height":60,
+			"color":"2"
+		},
+		{
+			"id":"0c924bbeeed651a6",
+			"type":"text",
+			"text":"- **需要外部知识的任务**：如查询实时信息（天气、新闻、股价）、搜索专业领域的知识等。",
+			"styleAttributes":{},
+			"x":3230,
+			"y":1090,
+			"width":260,
+			"height":60,
+			"color":"2"
+		},
+		{
+			"id":"9eded62c9bef325a",
+			"type":"text",
+			"text":"- **需要精确计算的任务**：将数学问题交给计算器工具，避免LLM的计算错误。",
+			"styleAttributes":{},
+			"x":3230,
+			"y":1146,
+			"width":260,
+			"height":60,
+			"color":"2"
+		},
+		{
+			"id":"22486ac45b1e3046",
+			"type":"text",
+			"text":"- **需要与API交互的任务**：如操作数据库、调用某个服务的API来完成特定功能。",
+			"styleAttributes":{},
+			"x":3230,
+			"y":1206,
+			"width":260,
+			"height":60,
+			"color":"2"
+		},
 		{
 			"id":"b83f04fd704279c2",
 			"type":"text",
 			"text":"A2A（Agent-to-Agent Protocol）协议由 Google 团队提出，其核心设计理念是**实现智能体之间的点对点通信**。",
 			"styleAttributes":{},
-			"x":2150,
+			"x":2135,
 			"y":2246,
 			"width":305,
 			"height":108,
 			"color":"2"
 		},
-		{"id":"651c31d1db4947fd","type":"file","file":"image/Pasted image 20261113100556.png","x":2342,"y":730,"width":490,"height":245,"color":"2"},
-		{"id":"f604ab5dafa469df","type":"file","file":"image/Pasted image 20261113095829.png","x":1518,"y":730,"width":444,"height":250,"color":"2"}
+		{
+			"id":"c3cdcce0471ed9fc",
+			"type":"text",
+			"text":"```python\nfrom serpapi import SerpApiClient \n\ndef search(query: str) -> str: \n\t\"\"\" 一个基于SerpApi的实战网页搜索引擎工具。 它会智能地解析搜索结果，优先返回直接答案或知识图谱信息。 \"\"\" \n\tprint(f\"🔍 正在执行 [SerpApi] 网页搜索: {query}\") \n\ttry: \n\t\tapi_key = os.getenv(\"SERPAPI_API_KEY\") \n\t\tif not api_key: \n\t\t\treturn \"错误:SERPAPI_API_KEY 未在 .env 文件中配置。\" \n\t\t\t\n\t\tparams = { \n\t\t\t\"engine\": \"google\",\n\t\t\t\"q\": query, \n\t\t\t\"api_key\": api_key, \n\t\t\t\"gl\": \"cn\", # 国家代码 \n\t\t\t\"hl\": \"zh-cn\", # 语言代码 \n\t\t} \n\t\t\n\t\t\n\t\tclient = SerpApiClient(params) \n\t\tresults = client.get_dict() \n\t\t\n\t\t# 智能解析:优先寻找最直接的答案 \n\t\tif \"answer_box_list\" in results: \n\t\t\treturn \"\\n\".join(results[\"answer_box_list\"]) \n\t\tif \"answer_box\" in results and \"answer\" in results[\"answer_box\"]: \n\t\t\treturn results[\"answer_box\"][\"answer\"] \n\t\tif \"knowledge_graph\" in results and \"description\" in results[\"knowledge_graph\"]: \n\t\t\treturn results[\"knowledge_graph\"][\"description\"] \n\t\tif \"organic_results\" in results and results[\"organic_results\"]: \n\t\t\t# 如果没有直接答案，则返回前三个有机结果的摘要 \n\t\t\tsnippets = [ \n\t\t\t\tf\"[{i+1}] {res.get('title', '')}\\n{res.get('snippet', '')}\" \n\t\t\t\tfor i, res in enumerate(results[\"organic_results\"][:3]) \n\t\t\t] \n\t\t\treturn \"\\n\\n\".join(snippets) \n\t\t\t\n\t\treturn f\"对不起，没有找到关于 '{query}' 的信息。\" \n\t\t\n\texcept Exception as e: \n\t\treturn f\"搜索时发生错误: {e}\"\n```\n在上述代码中，首先会检查是否存在 `answer_box`（Google的答案摘要框）或 `knowledge_graph`（知识图谱）等信息，如果存在，就直接返回这些最精确的答案。如果不存在，它才会退而求其次，返回前三个常规搜索结果的摘要。这种“智能解析”能为LLM提供质量更高的信息输入。",
+			"styleAttributes":{},
+			"x":3790,
+			"y":3034,
+			"width":660,
+			"height":220,
+			"color":"2"
+		},
+		{
+			"id":"173b58ba77248170",
+			"type":"text",
+			"text":"测试\n\n现在，我们将 `search` 工具注册到 `ToolExecutor` 中，并模拟一次调用，以验证整个流程是否正常工作。\n```python\n# --- 工具初始化与使用示例 ---\nif __name__ == '__main__':\n    # 1. 初始化工具执行器\n    toolExecutor = ToolExecutor()\n\n    # 2. 注册我们的实战搜索工具\n    search_description = \"一个网页搜索引擎。当你需要回答关于时事、事实以及在你的知识库中找不到的信息时，应使用此工具。\"\n    toolExecutor.registerTool(\"Search\", search_description, search)\n    \n    # 3. 打印可用的工具\n    print(\"\\n--- 可用的工具 ---\")\n    print(toolExecutor.getAvailableTools())\n\n    # 4. 智能体的Action调用，这次我们问一个实时性的问题\n    print(\"\\n--- 执行 Action: Search['英伟达最新的GPU型号是什么'] ---\")\n    tool_name = \"Search\"\n    tool_input = \"英伟达最新的GPU型号是什么\"\n\n    tool_function = toolExecutor.getTool(tool_name)\n    if tool_function:\n        observation = tool_function(tool_input)\n        print(\"--- 观察 (Observation) ---\")\n        print(observation)\n    else:\n        print(f\"错误:未找到名为 '{tool_name}' 的工具。\")\n        \n>>>\n工具 'Search' 已注册。\n\n--- 可用的工具 ---\n- Search: 一个网页搜索引擎。当你需要回答关于时事、事实以及在你的知识库中找不到的信息时，应使用此工具。\n\n--- 执行 Action: Search['英伟达最新的GPU型号是什么'] ---\n🔍 正在执行 [SerpApi] 网页搜索: 英伟达最新的GPU型号是什么\n--- 观察 (Observation) ---\n[1] GeForce RTX 50 系列显卡\nGeForce RTX™ 50 系列GPU 搭载NVIDIA Blackwell 架构，为游戏玩家和创作者带来全新玩法。RTX 50 系列具备强大的AI 算力，带来升级体验和更逼真的画面。\n\n[2] 比较GeForce 系列最新一代显卡和前代显卡\n比较最新一代RTX 30 系列显卡和前代的RTX 20 系列、GTX 10 和900 系列显卡。查看规格、功能、技术支持等内容。\n\n[3] GeForce 显卡| NVIDIA\nDRIVE AGX. 强大的车载计算能力，适用于AI 驱动的智能汽车系统 · Clara AGX. 适用于创新型医疗设备和成像的AI 计算. 游戏和创作. GeForce. 探索显卡、游戏解决方案、AI ...\n```\n至此，我们已经为智能体配备了连接真实世界互联网的`Search`工具，为后续的ReAct循环提供了坚实的基础。",
+			"styleAttributes":{},
+			"x":4560,
+			"y":3034,
+			"width":560,
+			"height":220,
+			"color":"2"
+		}
 	],
 	"edges":[
 		{"id":"74c28ce675ae2ec9","toFloating":false,"fromNode":"2b70e8b62df7c921","fromSide":"right","toNode":"d48e50524532da04","toSide":"left","color":"1"},
@@ -6469,6 +6480,16 @@
 			"fromSide":"left",
 			"toNode":"fbccc39ed0be4422",
 			"toSide":"right"
+		},
+		{
+			"id":"d6177524c8151c22",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"9d3047a1c702d7d3",
+			"fromSide":"right",
+			"toNode":"cf5f63c6a49e5dc2",
+			"toSide":"left",
+			"color":"2"
 		}
 	],
 	"metadata":{
