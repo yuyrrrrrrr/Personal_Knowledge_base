@@ -22,7 +22,7 @@
             }
           },
           {
-            "id": "0d2cd61b4855c074",
+            "id": "f992e5b41bc54a3d",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -216,13 +216,13 @@
       "bases:新建数据库": false
     }
   },
-  "active": "0d2cd61b4855c074",
+  "active": "f992e5b41bc54a3d",
   "lastOpenFiles": [
+    "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
+    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
     "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
     "Article/AI技巧/“灰度判断”正在拉开程序员的差距！HashiCorp创始人：粗糙代码可能不是坏事.md",
     "LLM/2-Source/8-Agent/Agent.canvas",
-    "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
-    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
     "Article/AI技巧/AI时代，代码Review还有必要吗？.md",
     "Article/AI技巧/别拿LLM做选择题：从23s到1.7s的Jev判断层工程实践.md",
     "LLM/2-Source/8-Agent/Agent_learn/ANP协议实战.md",
