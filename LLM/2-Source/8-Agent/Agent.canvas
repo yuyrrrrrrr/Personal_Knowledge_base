@@ -484,17 +484,6 @@
 			"color":"2"
 		},
 		{
-			"id":"f1541b1774ce8b79",
-			"type":"text",
-			"text":"**≤5 步、强顺序依赖、环境多变** → ReAct 是最佳选择；超过这个范围，漂移和上下文膨胀开始主导，需要显式计划介入。",
-			"styleAttributes":{},
-			"x":3920,
-			"y":1420,
-			"width":380,
-			"height":80,
-			"color":"2"
-		},
-		{
 			"id":"ed993defeacfde8e",
 			"type":"text",
 			"text":"基于时间与反应性的分类",
@@ -514,17 +503,6 @@
 			"y":-209,
 			"width":260,
 			"height":60,
-			"color":"2"
-		},
-		{
-			"id":"0b0b2257ee54e5cd",
-			"type":"text",
-			"text":"|失效模式|机制|症状|工程信号[](https://cloud.tencent.com.cn/developer/article/2781885)|\n|---|---|---|---|\n|**目标漂移**|无显式计划锚点，每轮“下一步”由局部注意力决定，长轨迹后原始任务被稀释|10 轮后在干“相关但不对”的事|轨迹与原始任务的语义相似度衰减|\n|**无全局视图**|不知道“还剩什么没做、总步数预算多少”|漏步骤、重复步骤、步数失控|重复 Action 比例、步数超限率|\n|**上下文膨胀**|轨迹全量进上下文，token 成本约 **O(轮数²)**（每轮重发全史）|长任务越来越慢、越来越贵|每轮 input_tokens 增长曲线|",
-			"styleAttributes":{},
-			"x":4200,
-			"y":1152,
-			"width":540,
-			"height":160,
 			"color":"2"
 		},
 		{
@@ -3065,7 +3043,7 @@
 			"x":-2842,
 			"y":392,
 			"width":260,
-			"height":83
+			"height":60
 		},
 		{
 			"id":"271bd595981d9d45",
@@ -3437,9 +3415,9 @@
 			"text":"|维度|**AutoGen**|**AgentScope**|**CAMEL**|**LangGraph**|\n|---|---|---|---|---|\n|**控制方式**|对话驱动，Agent**自发**决定下一步|消息路由 + 生命周期管理，**半结构化**控制|初始提示 + 角色协议，**固定模式**（指导者-执行者）|**显式状态机**，开发者定义节点与边的跳转|\n|**状态管理**|**弱**：依赖对话上下文，长对话易失焦|**中**：提供存储抽象，支持分布式状态管理|**极简**：仅关注当前任务对齐的上下文|**强**：内置Checkpointer，支持断点续传、回滚与time-travel[](https://cloud.tencent.com.cn/developer/article/2669652#3)|\n|**人工介入**|通过对话中断或手动触发，较灵活|工具化UI组件支持|**较弱**，设计初衷是高度自动化的角色模拟|**原生级**：可在边上设置中断，人工修改状态后继续|\n|**扩展性**|中等，适合中小规模协同|**极高**：原生分布式，支持大规模Agent模拟|**低**：主要针对2–3个Agent的深度协作|高，适合复杂业务逻辑分支|\n|**学习曲线**|**低**：几行代码即可启动群聊|中：需理解消息传递机制与配置|**极低**：主要通过配置Prompt模板|**高**：需消化图论、Reducer与状态转换逻辑[](https://cloud.tencent.com.cn/developer/article/2669652#3)|\n|**核心抽象**|ConversableAgent（对话驱动）|Message / Actor（消息驱动）|Role-Playing（角色扮演驱动）|StateGraph（图/状态机驱动）|",
 			"styleAttributes":{},
 			"x":-2884,
-			"y":-123,
+			"y":-121,
 			"width":605,
-			"height":299
+			"height":481
 		},
 		{
 			"id":"370a969e6a529723",
@@ -3495,39 +3473,6 @@
 			"color":"2"
 		},
 		{
-			"id":"0c924bbeeed651a6",
-			"type":"text",
-			"text":"- **需要外部知识的任务**：如查询实时信息（天气、新闻、股价）、搜索专业领域的知识等。",
-			"styleAttributes":{},
-			"x":3230,
-			"y":1090,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
-			"id":"9eded62c9bef325a",
-			"type":"text",
-			"text":"- **需要精确计算的任务**：将数学问题交给计算器工具，避免LLM的计算错误。",
-			"styleAttributes":{},
-			"x":3230,
-			"y":1146,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
-			"id":"22486ac45b1e3046",
-			"type":"text",
-			"text":"- **需要与API交互的任务**：如操作数据库、调用某个服务的API来完成特定功能。",
-			"styleAttributes":{},
-			"x":3230,
-			"y":1206,
-			"width":260,
-			"height":60,
-			"color":"2"
-		},
-		{
 			"id":"b83f04fd704279c2",
 			"type":"text",
 			"text":"A2A（Agent-to-Agent Protocol）协议由 Google 团队提出，其核心设计理念是**实现智能体之间的点对点通信**。",
@@ -3558,6 +3503,96 @@
 			"y":3034,
 			"width":560,
 			"height":220,
+			"color":"2"
+		},
+		{
+			"id":"f1541b1774ce8b79",
+			"type":"text",
+			"text":"**≤5 步、强顺序依赖、环境多变** → ReAct 是最佳选择；超过这个范围，漂移和上下文膨胀开始主导，需要显式计划介入。",
+			"styleAttributes":{},
+			"x":3940,
+			"y":1420,
+			"width":380,
+			"height":80,
+			"color":"2"
+		},
+		{
+			"id":"26e1086c17e331f3",
+			"type":"text",
+			"text":"从Function Calling 到 Tools",
+			"styleAttributes":{},
+			"x":1840,
+			"y":2860,
+			"width":317,
+			"height":60,
+			"color":"2"
+		},
+		{"id":"b0be81d601027aba","type":"file","file":"image/Pasted image 20261220154112.png","x":2726,"y":2739,"width":400,"height":208},
+		{
+			"id":"0531b0f14719b826",
+			"type":"text",
+			"text":"约束解码 Constrained decoding",
+			"styleAttributes":{},
+			"x":2350,
+			"y":2679,
+			"width":300,
+			"height":60,
+			"color":"2"
+		},
+		{"id":"9b9a859bb2b3a787","type":"file","file":"image/Pasted image 20261220154220.png","x":2230,"y":2789,"width":400,"height":203},
+		{"id":"e507b9a71d7e97f1","type":"file","file":"image/Pasted image 20261220155131.png","x":4740,"y":2089,"width":400,"height":211},
+		{
+			"id":"369dcf01a13fdfdd",
+			"type":"text",
+			"text":"MCP的几个问题",
+			"styleAttributes":{},
+			"x":4820,
+			"y":1960,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"0c924bbeeed651a6",
+			"type":"text",
+			"text":"- **需要外部知识的任务**：如查询实时信息（天气、新闻、股价）、搜索专业领域的知识等。",
+			"styleAttributes":{},
+			"x":3230,
+			"y":1093,
+			"width":310,
+			"height":100,
+			"color":"2"
+		},
+		{
+			"id":"9eded62c9bef325a",
+			"type":"text",
+			"text":"- **需要精确计算的任务**：将数学问题交给计算器工具，避免LLM的计算错误。",
+			"styleAttributes":{},
+			"x":3230,
+			"y":1193,
+			"width":310,
+			"height":86,
+			"color":"2"
+		},
+		{
+			"id":"22486ac45b1e3046",
+			"type":"text",
+			"text":"- **需要与API交互的任务**：如操作数据库、调用某个服务的API来完成特定功能。",
+			"styleAttributes":{},
+			"x":3230,
+			"y":1279,
+			"width":310,
+			"height":104,
+			"color":"2"
+		},
+		{
+			"id":"0b0b2257ee54e5cd",
+			"type":"text",
+			"text":"|失效模式|机制|症状|工程信号[](https://cloud.tencent.com.cn/developer/article/2781885)|\n|---|---|---|---|\n|**目标漂移**|无显式计划锚点，每轮“下一步”由局部注意力决定，长轨迹后原始任务被稀释|10 轮后在干“相关但不对”的事|轨迹与原始任务的语义相似度衰减|\n|**无全局视图**|不知道“还剩什么没做、总步数预算多少”|漏步骤、重复步骤、步数失控|重复 Action 比例、步数超限率|\n|**上下文膨胀**|轨迹全量进上下文，token 成本约 **O(轮数²)**（每轮重发全史）|长任务越来越慢、越来越贵|每轮 input_tokens 增长曲线|",
+			"styleAttributes":{},
+			"x":4220,
+			"y":952,
+			"width":540,
+			"height":360,
 			"color":"2"
 		}
 	],
@@ -6490,6 +6525,73 @@
 			"toNode":"cf5f63c6a49e5dc2",
 			"toSide":"left",
 			"color":"2"
+		},
+		{
+			"id":"973c54149d68da95",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"0531b0f14719b826",
+			"fromSide":"right",
+			"toNode":"b0be81d601027aba",
+			"toSide":"left"
+		},
+		{
+			"id":"f48d1cb41ca174e4",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"18146e4e7ab58f8f",
+			"fromSide":"right",
+			"toNode":"0531b0f14719b826",
+			"toSide":"left"
+		},
+		{
+			"id":"f4843a942c7f4829",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"26e1086c17e331f3",
+			"fromSide":"right",
+			"toNode":"9b9a859bb2b3a787",
+			"toSide":"left"
+		},
+		{
+			"id":"9d2edf7c5b6eb4d1",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromFloating":false,
+			"fromNode":"18146e4e7ab58f8f",
+			"fromSide":"bottom",
+			"toNode":"26e1086c17e331f3",
+			"toSide":"top",
+			"color":"2"
+		},
+		{
+			"id":"29cbdd901775785d",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromFloating":false,
+			"fromNode":"26e1086c17e331f3",
+			"fromSide":"bottom",
+			"toNode":"d8b19b288400a0be",
+			"toSide":"bottom",
+			"color":"2"
+		},
+		{
+			"id":"07000c8e31afc568",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"e507b9a71d7e97f1",
+			"fromSide":"bottom",
+			"toNode":"0f82ed402872ec72",
+			"toSide":"top"
+		},
+		{
+			"id":"1438c9ea69bc95e7",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"369dcf01a13fdfdd",
+			"fromSide":"bottom",
+			"toNode":"e507b9a71d7e97f1",
+			"toSide":"top"
 		}
 	],
 	"metadata":{

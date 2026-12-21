@@ -1748,6 +1748,66 @@
 			"y":-3720,
 			"width":260,
 			"height":300
+		},
+		{
+			"id":"ac9502931da70b89",
+			"type":"text",
+			"text":"# Sparse Attention(DSA)",
+			"styleAttributes":{},
+			"x":-2500,
+			"y":931,
+			"width":280,
+			"height":89
+		},
+		{
+			"id":"1ba02bd1a38e3b40",
+			"type":"text",
+			"text":"# Recurrent / Linear Attention(KDA, DeltaNet, Mamba)",
+			"styleAttributes":{},
+			"x":-2500,
+			"y":1040,
+			"width":280,
+			"height":120
+		},
+		{
+			"id":"74bc23c35d177d75",
+			"type":"text",
+			"text":"# Dense Attention(MHA/GQA/MQA/MLA)",
+			"styleAttributes":{},
+			"x":-2500,
+			"y":781,
+			"width":280,
+			"height":140
+		},
+		{
+			"id":"85a4e2f48bb59cec",
+			"type":"text",
+			"text":"Deepseekv3.2,prov4",
+			"styleAttributes":{},
+			"x":-2860,
+			"y":940,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"82be3cfb7a272eaa",
+			"type":"text",
+			"text":"kimi(2025)",
+			"styleAttributes":{},
+			"x":-2860,
+			"y":1100,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"ce270331df9726c6",
+			"type":"text",
+			"text":"deepseekv2",
+			"styleAttributes":{},
+			"x":-2840,
+			"y":800,
+			"width":260,
+			"height":60
 		}
 	],
 	"edges":[
@@ -3101,6 +3161,33 @@
 			"fromNode":"e96d085cc4366a8d",
 			"fromSide":"left",
 			"toNode":"9f620414062df9b3",
+			"toSide":"right"
+		},
+		{
+			"id":"306e6de9f496044d",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"ac9502931da70b89",
+			"fromSide":"left",
+			"toNode":"85a4e2f48bb59cec",
+			"toSide":"right"
+		},
+		{
+			"id":"d3a1a83acc0735bb",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"1ba02bd1a38e3b40",
+			"fromSide":"left",
+			"toNode":"82be3cfb7a272eaa",
+			"toSide":"right"
+		},
+		{
+			"id":"c257d56b5a30aa5a",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"74bc23c35d177d75",
+			"fromSide":"left",
+			"toNode":"ce270331df9726c6",
 			"toSide":"right"
 		}
 	],

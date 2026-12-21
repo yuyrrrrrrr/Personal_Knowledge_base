@@ -13,30 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
+                "file": "LLM/AI Concept.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ReAct 智能体编码实现"
-            }
-          },
-          {
-            "id": "f992e5b41bc54a3d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "MCP协议实战"
+              "title": "AI Concept"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -70,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Agentic RL",
+                "query": "BF16",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -216,45 +201,50 @@
       "bases:新建数据库": false
     }
   },
-  "active": "f992e5b41bc54a3d",
+  "active": "4b21553159d48d5f",
   "lastOpenFiles": [
-    "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
-    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
-    "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
-    "Article/AI技巧/“灰度判断”正在拉开程序员的差距！HashiCorp创始人：粗糙代码可能不是坏事.md",
+    "LLM/从零开始的AI学习之路.canvas",
+    "AI开发使用法则.md",
+    "LLM/7-面试-面前必看/Agent面试.md",
     "LLM/2-Source/8-Agent/Agent.canvas",
+    "Article/AI技巧/为什么AI干得总是差点意思？教你怎么把需求一次说清楚.md",
+    "简历.md",
+    "面试技巧.md",
+    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
+    "LLM/2-Source/8-Agent/智能旅行助手.canvas",
+    "image/Pasted image 20261220155131.png",
+    "image/Pasted image 20261220154220.png",
+    "image/Pasted image 20261220154112.png",
+    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
+    "image/Pasted image 20261220094535.png",
+    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
+    "Article/AI技巧/“灰度判断”正在拉开程序员的差距！HashiCorp创始人：粗糙代码可能不是坏事.md",
+    "Article/AI技巧/OpenAI工程师：2027年仍是入行软件开发的好机会，AI时代，工程师的职责不是变少，而是覆盖面变宽.md",
+    "LLM/2-Source/8-Agent/Agent_learn/智能体评估基础.md",
+    "LLM/2-Source/8-Agent/Agent_learn/A2A协议实战.md",
+    "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
+    "LLM/2-Source/8-Agent/Agent_learn/Plan and Reflection.md",
+    "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
+    "Article/AI技巧/为什么 LLM 调工具为什么几乎不写错 JSON，却会调错工具.md",
+    "Article/AI技巧/写给 Agent 工程师的 LLM 底层课：从注意力、KV Cache 到上下文工程.md",
+    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
+    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
+    "LLM/2-Source/8-Agent/Agent_learn/ANP协议实战.md",
+    "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
     "Article/AI技巧/AI时代，代码Review还有必要吗？.md",
     "Article/AI技巧/别拿LLM做选择题：从23s到1.7s的Jev判断层工程实践.md",
-    "LLM/2-Source/8-Agent/Agent_learn/ANP协议实战.md",
-    "LLM/2-Source/8-Agent/Agent_learn/Plan and Reflection.md",
     "LLM/2-Source/8-Agent/RAG/RAG.canvas",
     "AI编程规范.md",
     "AI工作使用法则.md",
     "Article/AI感悟/这 3 年 AI Agent 到底进化了啥？万字大白话，一次讲透！.md",
-    "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "LLM/2-Source/8-Agent/WorkFlow.canvas",
     "LLM/2-Source/8-Agent/Skill.canvas",
-    "LLM/2-Source/MultiModal/多模态.canvas",
     "Article/AI技巧/Agent改了40个文件你才发现？用Harness Hook把止损写进架构.md",
     "Article/AI技巧/Harness 标准化后，工程师还需要做哪些工程设计和决策.md",
-    "LLM/2-Source/8-Agent/RAG/TCM-RAG.canvas",
     "Article/AI感悟/学习开源或新项目方法.md",
-    "Article/AI技巧/浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？.md",
-    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
-    "Article/AI感悟/AI遍地跑的今天，《人月神话》还成立吗？.md",
-    "LLM/2-Source/7-Deep Learning/4-Transformer/3-手搓 Mini-Transformer.md",
-    "LLM/2-Source/7-Deep Learning/4-Transformer/1-Transformer.md",
-    "LLM/2-Source/7-Deep Learning/4-Transformer/2-手搓 Mini Transformer前需要了解的编码器和解码器.md",
-    "AI使用法则.md",
-    "AI开发使用法则.md",
-    "Article/AI技巧/把 AI 训成原始人就能省 65% Token 费？扒一扒 GitHub 趋势榜这个十万星的神奇项目.md",
-    "Article/AI感悟/We-dont-have-the-nouns-yet.md",
-    "Article/AI感悟/D1-AIAgent全链路流程.md",
-    "Article/AI感悟/Andrew Karpathy使用AI的四个层级.md",
     "Article/AI技巧",
     "Article/AI感悟",
-    "业务与项目.canvas",
     "Vibe Coding/method/06 Vibe Coding 代码质量保障.pdf",
     "Vibe Coding/method/05 Vibe Coding 效率提升技巧.pdf",
     "Vibe Coding/method/04 Vibe Coding 幻觉和死循环处理.pdf",
@@ -268,10 +258,6 @@
     "image/Pasted image 20261204100640.png",
     "image/Pasted image 20261204094631.png",
     "image/Pasted image 20261204083101.png",
-    "image/Pasted image 20261204082556.png",
-    "image/Pasted image 20261203171208.png",
-    "image/Pasted image 20261203171105.png",
-    "image/Pasted image 20261203171003.png",
-    "image/Pasted image 20261203170641.png"
+    "image/Pasted image 20261204082556.png"
   ]
 }
