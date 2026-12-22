@@ -2221,6 +2221,66 @@
 			"width":480,
 			"height":320,
 			"color":"4"
+		},
+		{
+			"id":"36d121ab95248778",
+			"type":"text",
+			"text":"Qwen3-embedding",
+			"styleAttributes":{},
+			"x":2455,
+			"y":2532,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"7d9014a175b68236",
+			"type":"text",
+			"text":"openai: text-embedding-3",
+			"styleAttributes":{},
+			"x":2455,
+			"y":2382,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"4940bae8e380dedc",
+			"type":"text",
+			"text":"BGE",
+			"styleAttributes":{},
+			"x":2455,
+			"y":2462,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"94bb5f5e8fc7bc3b",
+			"type":"text",
+			"text":"# **成本, 延迟, 上下文稀释**",
+			"styleAttributes":{},
+			"x":-817,
+			"y":-690,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"d09df8e138b13044",
+			"type":"text",
+			"text":"1 Semantic Chunking(语义分块)\n2 Proposition Chunking\n3 Domain-Specific Embeddings(领域嵌入式模型)\n4 Graph RAG\n5 Query Transformation(问题重写:更具体, 更泛化, 拆成几个子问题)\n6 HyDE(假设)\n7 Hybrid Search\n8 Rerank\n9 Agentic RAG\n10 Adaptive Routing",
+			"styleAttributes":{},
+			"x":-1617,
+			"y":-1090,
+			"width":340,
+			"height":340
+		},
+		{
+			"id":"b9d1eec71e511dfd",
+			"type":"text",
+			"text":"10种RAG策咯",
+			"styleAttributes":{},
+			"x":-1197,
+			"y":-950,
+			"width":260,
+			"height":60
 		}
 	],
 	"edges":[
@@ -3893,6 +3953,24 @@
 			"fromSide":"right",
 			"toNode":"d11666d070d54119",
 			"toSide":"left"
+		},
+		{
+			"id":"a7850054368bfc85",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"b9d1eec71e511dfd",
+			"fromSide":"left",
+			"toNode":"d09df8e138b13044",
+			"toSide":"right"
+		},
+		{
+			"id":"52fb032cea5b50a6",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"94bb5f5e8fc7bc3b",
+			"fromSide":"left",
+			"toNode":"b9d1eec71e511dfd",
+			"toSide":"right"
 		}
 	],
 	"metadata":{
