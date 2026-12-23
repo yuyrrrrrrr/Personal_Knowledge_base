@@ -8,34 +8,20 @@
         "type": "tabs",
         "children": [
           {
-            "id": "4b21553159d48d5f",
+            "id": "5797140223332b17",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
-                "file": "LLM/2-Source/8-Agent/RAG/RAG.canvas",
+                "file": "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
                 "viewState": {
-                  "x": 20.344110675358337,
-                  "y": 415.25850491434335,
-                  "zoom": -1.167142470818938
+                  "x": 3345.088435221959,
+                  "y": -2059.5698907004125,
+                  "zoom": -0.8022775587042381
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "RAG"
-            }
-          },
-          {
-            "id": "5797140223332b17",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "AI评测.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "AI评测"
+              "title": "LangGraph"
             }
           }
         ]
@@ -100,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5
+    "width": 255.5,
+    "collapsed": true
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -193,7 +180,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "LLM/Skill.md"
+                "file": "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas"
               },
               "icon": "lucide-info",
               "title": "笔记属性"
@@ -218,21 +205,35 @@
       "bases:新建数据库": false
     }
   },
-  "active": "4b21553159d48d5f",
+  "active": "5797140223332b17",
   "lastOpenFiles": [
-    "简历.md",
+    "AI开发使用法则.md",
+    "image/Pasted image 20261223100357.png",
+    "AI工作使用法则.md",
+    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
+    "LLM/2-Source/0-Git/8-Comprehensive Project Practice.md",
+    "LLM/2-Source/0-Git/7-Advanced Practice.md",
+    "LLM/2-Source/0-Git/6-Tools and Platforms.md",
+    "LLM/2-Source/0-Git/学习总结.md",
+    "LLM/2-Source/0-Git/5-Advanced Features.md",
+    "LLM/2-Source/0-Git/3-Branch Management.md",
+    "LLM/2-Source/0-Git/2-Core Operations.md",
+    "LLM/2-Source/0-Git/1-Git Basics.md",
+    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
+    "LLM/2-Source/6-Machine Learning/Machine Learning.canvas",
+    "LLM/7-面试-面前必看/AI编程面试题.md",
     "AI评测.md",
+    "LLM/2-Source/8-Agent/Agent_learn/1-Agent = LLM + Harness.md",
+    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
+    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
+    "简历.md",
     "image/Pasted image 20261222111722.png",
     "image/Pasted image 20261222111545.png",
     "image/Pasted image 20261222111438.png",
     "未命名",
     "LLM/7-面试-面前必看/大模型工程面试题.md",
-    "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
-    "LLM/2-Source/7-Deep Learning/Minimind.canvas",
-    "AI开发使用法则.md",
     "image/Pasted image 20261222085918.png",
     "image/Pasted image 20261222085816.png",
-    "AI工作使用法则.md",
     "LLM/AI Concept.md",
     "LLM/从零开始的AI学习之路.canvas",
     "LLM/7-面试-面前必看/Agent面试.md",
@@ -244,27 +245,14 @@
     "image/Pasted image 20261220154220.png",
     "image/Pasted image 20261220154112.png",
     "image/Pasted image 20261220094535.png",
-    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "Article/AI技巧/“灰度判断”正在拉开程序员的差距！HashiCorp创始人：粗糙代码可能不是坏事.md",
     "Article/AI技巧/OpenAI工程师：2027年仍是入行软件开发的好机会，AI时代，工程师的职责不是变少，而是覆盖面变宽.md",
     "LLM/2-Source/8-Agent/Agent_learn/智能体评估基础.md",
     "LLM/2-Source/8-Agent/Agent_learn/A2A协议实战.md",
     "LLM/2-Source/8-Agent/Agent_learn/ReAct 智能体编码实现.md",
     "LLM/2-Source/8-Agent/Agent_learn/Plan and Reflection.md",
-    "LLM/2-Source/8-Agent/Agent_learn/MCP调用方法.md",
-    "Article/AI技巧/为什么 LLM 调工具为什么几乎不写错 JSON，却会调错工具.md",
-    "Article/AI技巧/写给 Agent 工程师的 LLM 底层课：从注意力、KV Cache 到上下文工程.md",
     "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
-    "LLM/2-Source/8-Agent/Agent_learn/MCP协议实战.md",
-    "LLM/2-Source/8-Agent/Agent_learn/ANP协议实战.md",
-    "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
-    "Article/AI技巧/AI时代，代码Review还有必要吗？.md",
-    "Article/AI技巧/别拿LLM做选择题：从23s到1.7s的Jev判断层工程实践.md",
-    "LLM/2-Source/8-Agent/RAG/RAG.canvas",
-    "AI编程规范.md",
-    "Article/AI感悟/这 3 年 AI Agent 到底进化了啥？万字大白话，一次讲透！.md",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
-    "LLM/2-Source/8-Agent/WorkFlow.canvas",
     "Article/AI技巧",
     "Article/AI感悟",
     "Vibe Coding/method/06 Vibe Coding 代码质量保障.pdf",
@@ -273,7 +261,6 @@
     "Vibe Coding/method/03 Vibe Coding 上下文管理技巧.pdf",
     "Vibe Coding/method/02 Vibe Coding 对话工程技巧.pdf",
     "Vibe Coding/method/01 Vibe Coding 五大核心心法.pdf",
-    "Vibe Coding/method/00 Vibe Coding 经验技巧总览.pdf",
-    "image/Pasted image 20261204155418.png"
+    "Vibe Coding/method/00 Vibe Coding 经验技巧总览.pdf"
   ]
 }
