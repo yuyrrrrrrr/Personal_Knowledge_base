@@ -548,7 +548,7 @@
 			"x":740,
 			"y":-445,
 			"width":280,
-			"height":80,
+			"height":65,
 			"color":"1"
 		},
 		{
@@ -1287,7 +1287,7 @@
 			"x":-1936,
 			"y":1300,
 			"width":546,
-			"height":113,
+			"height":160,
 			"color":"5"
 		},
 		{
@@ -2062,28 +2062,6 @@
 			"color":"6"
 		},
 		{
-			"id":"24f524f01b25cf2e",
-			"type":"text",
-			"text":"如果说流式处理解决的是“图在运行过程中怎么被看见”，那状态持久化解决的是另一个问题：**图跑到一半、跑完之后，状态能不能被记住，并在下次继续使用。**\n\nLangGraph 的持久化核心围绕 **checkpoint（检查点）** 展开。给图配置 checkpointer 后，图在执行过程中会把状态保存成一个个检查点。被保存的字段与合并规则，仍由你在 [第 23 章](https://didilili.github.io/ai-agents-from-zero/#/23-LangGraphAPI%EF%BC%9A%E5%9B%BE%E4%B8%8E%E7%8A%B6%E6%80%81) 定义的 **State / Reducer** 决定。\n\n这些检查点会被组织到某个 **thread** 下面。入门阶段，可以先把 thread 理解成“同一条会话或同一条工作流链路”的 ID 容器，而最常见的就是通过：\n\n```\n{\"configurable\": {\"thread_id\": \"...\"}}\n```\n\n来区分不同对话、不同用户或不同执行线程。\n\n![Checkpoint 持久化概念：自动存档、失败恢复、暂停与恢复、时间旅行与审计追踪](https://didilili.github.io/ai-agents-from-zero/images/25/25-2-1-1.svg)\n\n**图注：** 上图概括 **Checkpoint 在生产场景中的价值**（存档、容错、断点续跑、回溯与审计）；`thread_id` 则用于在存储侧把同一对话/任务链的检查点归并到一条「线程」下，与图中「按步落盘」互补。",
-			"styleAttributes":{},
-			"x":-3230,
-			"y":-3627,
-			"width":639,
-			"height":100,
-			"color":"6"
-		},
-		{
-			"id":"f23b288b18534572",
-			"type":"text",
-			"text":"LangGraph 的很多高级能力，其实都建立在持久化之上。官方文档里明确提到，持久化是这些能力的基础：\n\n- 人工介入（human-in-the-loop）\n- 对话 / 线程级记忆\n- 时间回溯（time-travel）\n- 容错恢复（fault-tolerant execution）\n\n持久化不是“额外加的一层存储”，而是 LangGraph 适合做生产级 Agent / Workflow 的关键原因之一。",
-			"styleAttributes":{},
-			"x":-3083,
-			"y":-3427,
-			"width":639,
-			"height":100,
-			"color":"6"
-		},
-		{
 			"id":"56fce4370507a75c",
 			"type":"text",
 			"text":"### 长期记忆: Store/ BaseStore",
@@ -2599,6 +2577,28 @@
 			"width":260,
 			"height":60,
 			"color":"5"
+		},
+		{
+			"id":"24f524f01b25cf2e",
+			"type":"text",
+			"text":"如果说流式处理解决的是“图在运行过程中怎么被看见”，那状态持久化解决的是另一个问题：**图跑到一半、跑完之后，状态能不能被记住，并在下次继续使用。**\n\nLangGraph 的持久化核心围绕 **checkpoint（检查点）** 展开。给图配置 checkpointer 后，图在执行过程中会把状态保存成一个个检查点。被保存的字段与合并规则，仍由你在 [第 23 章](https://didilili.github.io/ai-agents-from-zero/#/23-LangGraphAPI%EF%BC%9A%E5%9B%BE%E4%B8%8E%E7%8A%B6%E6%80%81) 定义的 **State / Reducer** 决定。\n\n这些检查点会被组织到某个 **thread** 下面。入门阶段，可以先把 thread 理解成“同一条会话或同一条工作流链路”的 ID 容器，而最常见的就是通过：\n\n```\n{\"configurable\": {\"thread_id\": \"...\"}}\n```\n\n来区分不同对话、不同用户或不同执行线程。\n\n![Checkpoint 持久化概念：自动存档、失败恢复、暂停与恢复、时间旅行与审计追踪](https://didilili.github.io/ai-agents-from-zero/images/25/25-2-1-1.svg)\n\n**图注：** 上图概括 **Checkpoint 在生产场景中的价值**（存档、容错、断点续跑、回溯与审计）；`thread_id` 则用于在存储侧把同一对话/任务链的检查点归并到一条「线程」下，与图中「按步落盘」互补。",
+			"styleAttributes":{},
+			"x":-3500,
+			"y":-3942,
+			"width":639,
+			"height":499,
+			"color":"6"
+		},
+		{
+			"id":"f23b288b18534572",
+			"type":"text",
+			"text":"LangGraph 的很多高级能力，其实都建立在持久化之上。官方文档里明确提到，持久化是这些能力的基础：\n\n- 人工介入（human-in-the-loop）\n- 对话 / 线程级记忆\n- 时间回溯（time-travel）\n- 容错恢复（fault-tolerant execution）\n\n持久化不是“额外加的一层存储”，而是 LangGraph 适合做生产级 Agent / Workflow 的关键原因之一。",
+			"styleAttributes":{},
+			"x":-3920,
+			"y":-3410,
+			"width":639,
+			"height":282,
+			"color":"6"
 		}
 	],
 	"edges":[
@@ -3173,6 +3173,7 @@
 			"id":"5c166e8f2d9e931c",
 			"styleAttributes":{},
 			"toFloating":false,
+			"fromFloating":false,
 			"fromNode":"f5bec7bbeca9f205",
 			"fromSide":"right",
 			"toNode":"d0fb281aca7a539c",

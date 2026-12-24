@@ -1488,17 +1488,6 @@
 			"color":"4"
 		},
 		{
-			"id":"981a6291aea54d40",
-			"type":"text",
-			"text":"在把 Pydantic 放进 Tool 之前，先单独理解它本身会更容易。\n\n【案例源码】`案例与源码-2-LangChain框架/08-tools/PydanticDemo.py`\n\n```python\n\"\"\"\n【案例】Pydantic 入门：类型校验、自动转换与 ValidationError\n\n对应教程章节：第 17 章 - Tools 工具调用 → 4、参数 schema：为什么要配合 Pydantic → 4.2 Pydantic 定义 / 4.3 入门案例\n\n知识点速览：\n- 本例先单独演示 Pydantic，本身不直接定义 Tool；它的作用是帮助你理解后面为什么 `args_schema` 能提升工具参数的清晰度与安全性。\n- Pydantic 基于类型注解在「实例化时」做校验与转换：合法则自动转，不合法则抛 `ValidationError`。\n- `StrictInt` 这类严格类型会拒绝自动转换，仅接受真实 `int`，适合在工具参数需要更严格约束时使用。\n\"\"\"\nfrom pydantic import BaseModel, ValidationError, StrictInt\n\n\n# 继承 BaseModel：实例化时按类型注解校验，不合规则抛出 ValidationError\nclass User(BaseModel):\n    # id: int  # 普通 int 时，传入 \"41\" 会被自动转成 41\n    id: StrictInt  # 严格整数：不接受字符串等，必须已是 int，否则报错\n    name: str\n    age: int = 0  # 可选字段，默认 0；传入值会被校验并转换\n\n\ntry:\n    # 合法：id=42 为 int，实例化成功\n    u = User(id=42, name=\"z3\")\nexcept ValidationError as e:\n    print(e)\nprint(u.id, type(u.id))  # 42 <class 'int'>\n\nprint()\nprint()\n\n# 非法：id=\"abc\" 不是 int，StrictInt 不做模糊转换，直接抛出 ValidationError\ntry:\n    User(id=\"abc\", name=\"Bob\")\nexcept ValidationError as e:\n    print(e)\n# 输出示例：\n# 1 validation error for User\n# id\n#   value is not a valid integer (type=type_error.integer)\n```\n\n这个案例最值得注意的是：\n\n- Pydantic 会在实例化时做校验\n- 合法输入可以自动转换\n- 非法输入会明确报错\n- 严格类型（如 `StrictInt`）可以避免“模糊转换”\n\n这套能力放到 Tool 参数上会很有用，因为工具调用最怕“参数看起来像对，其实不对”。",
-			"styleAttributes":{},
-			"x":-5500,
-			"y":1760,
-			"width":440,
-			"height":1310,
-			"color":"4"
-		},
-		{
 			"id":"eed12752b2405241",
 			"type":"text",
 			"text":"理解了 Pydantic 之后，再看工具版就很顺了。\n\n【案例源码】`案例与源码-2-LangChain框架/08-tools/Tool_AddNumberToolPro.py`\n\n```python\n\"\"\"\n【案例】加法工具（Pydantic 版）：用 args_schema 绑定参数模型，让模型看到规范参数说明\n\n对应教程章节：第 17 章 - Tools 工具调用 → 4、参数 schema：为什么要配合 Pydantic → 4.4 加法工具的 Pydantic 版\n\n知识点速览：\n- `args_schema` 的价值，不只是“参数能校验”，更重要的是把工具参数的语义说明显式暴露给模型，提升参数生成正确率。\n- `tool.args` 主要反映参数 schema；而工具的整体用途说明，仍然应该优先写在函数 docstring 中，不建议完全依赖参数模型的类注释。\n- `return_direct` 等参数更偏 Agent 场景；本例的重点放在“如何让工具定义更像一份清晰的小接口文档”。\n\"\"\"\nfrom langchain_core.tools import tool\nfrom loguru import logger\nfrom pydantic import BaseModel, Field\n\n\n# Pydantic 模型：定义“工具参数接口”，字段 description 会进入工具参数 schema\nclass FieldInfo(BaseModel):\n    \"\"\"定义加法运算所需的参数结构\"\"\"\n\n    a: int = Field(description=\"第1个参数\")\n    b: int = Field(description=\"第2个参数\")\n\n\n# args_schema=FieldInfo：把参数模型绑定到工具，模型会更清楚看到 a、b 的类型与说明\n@tool(args_schema=FieldInfo)\ndef add_number(a: int, b: int) -> int:\n    \"\"\"计算两个整数之和\"\"\"\n    return a + b\n\n\n# 打印工具属性：带 args_schema 时，args 中会包含 Field 的 description\nlogger.info(f\"name = {add_number.name}\")\nlogger.info(f\"args = {add_number.args}\")\nlogger.info(f\"description = {add_number.description}\")\nlogger.info(f\"return_direct = {add_number.return_direct}\")\n\n# 调用工具：传入字典，Pydantic 会做类型校验与转换\nres = add_number.invoke({\"a\": 1, \"b\": 2})\nlogger.info(res)\n\n\"\"\"\n【输出示例】\nname = add_number\nargs = {'a': {'description': '第1个参数', 'title': 'A', 'type': 'integer'}, 'b': {'description': '第2个参数', 'title': 'B', 'type': 'integer'}}\ndescription = 计算两个整数之和\nreturn_direct = False\n3\n\"\"\"\n```\n\n这个案例比基础版多出来的关键点，是：\n\n- 用 `BaseModel` 定义参数结构\n- 用 `Field(description=...)` 给参数写说明\n- 用 `@tool(args_schema=...)` 把参数模型绑定给工具\n\n这样之后，模型看到的工具就不再只是“有两个整数参数”，而是会看到：\n\n- 参数名是什么\n- 参数类型是什么\n- 参数用途是什么\n\n这会显著提升模型生成正确参数的概率。",
@@ -2076,7 +2065,18 @@
 			"width":260,
 			"height":60
 		},
-		{"id":"b576fa2b3722649a","type":"file","file":"LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas","x":-3080,"y":2480,"width":760,"height":1070}
+		{"id":"b576fa2b3722649a","type":"file","file":"LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas","x":-3080,"y":2480,"width":760,"height":1070},
+		{
+			"id":"981a6291aea54d40",
+			"type":"text",
+			"text":"在把 Pydantic 放进 Tool 之前，先单独理解它本身会更容易。\n\n【案例源码】`案例与源码-2-LangChain框架/08-tools/PydanticDemo.py`\n\n```python\n\"\"\"\n【案例】Pydantic 入门：类型校验、自动转换与 ValidationError\n\n对应教程章节：第 17 章 - Tools 工具调用 → 4、参数 schema：为什么要配合 Pydantic → 4.2 Pydantic 定义 / 4.3 入门案例\n\n知识点速览：\n- 本例先单独演示 Pydantic，本身不直接定义 Tool；它的作用是帮助你理解后面为什么 `args_schema` 能提升工具参数的清晰度与安全性。\n- Pydantic 基于类型注解在「实例化时」做校验与转换：合法则自动转，不合法则抛 `ValidationError`。\n- `StrictInt` 这类严格类型会拒绝自动转换，仅接受真实 `int`，适合在工具参数需要更严格约束时使用。\n\"\"\"\nfrom pydantic import BaseModel, ValidationError, StrictInt\n\n\n# 继承 BaseModel：实例化时按类型注解校验，不合规则抛出 ValidationError\nclass User(BaseModel):\n    # id: int  # 普通 int 时，传入 \"41\" 会被自动转成 41\n    id: StrictInt  # 严格整数：不接受字符串等，必须已是 int，否则报错\n    name: str\n    age: int = 0  # 可选字段，默认 0；传入值会被校验并转换\n\n\ntry:\n    # 合法：id=42 为 int，实例化成功\n    u = User(id=42, name=\"z3\")\nexcept ValidationError as e:\n    print(e)\nprint(u.id, type(u.id))  # 42 <class 'int'>\n\nprint()\nprint()\n\n# 非法：id=\"abc\" 不是 int，StrictInt 不做模糊转换，直接抛出 ValidationError\ntry:\n    User(id=\"abc\", name=\"Bob\")\nexcept ValidationError as e:\n    print(e)\n# 输出示例：\n# 1 validation error for User\n# id\n#   value is not a valid integer (type=type_error.integer)\n```\n\n这个案例最值得注意的是：\n\n- Pydantic 会在实例化时做校验\n- 合法输入可以自动转换\n- 非法输入会明确报错\n- 严格类型（如 `StrictInt`）可以避免“模糊转换”\n\n这套能力放到 Tool 参数上会很有用，因为工具调用最怕“参数看起来像对，其实不对”。",
+			"styleAttributes":{},
+			"x":-5480,
+			"y":1840,
+			"width":440,
+			"height":1310,
+			"color":"4"
+		}
 	],
 	"edges":[
 		{"id":"1e2d2e6c8d8cb756","fromNode":"4a8231cf7e847d24","fromSide":"right","toNode":"1744949607fa8c3e","toSide":"left","color":"1"},
