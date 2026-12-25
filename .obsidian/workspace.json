@@ -11,17 +11,17 @@
             "id": "bbbf307642b010bb",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
-                "viewState": {
-                  "x": -462.42769786911117,
-                  "y": 2147.119057981958,
-                  "zoom": -1.3333333333333333
-                }
+                "file": "Article/AI感悟/从人月神话到君子不器：AI浪潮下程序员如何自处.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "LangGraph"
+              "icon": "lucide-file",
+              "title": "从人月神话到君子不器：AI浪潮下程序员如何自处"
             }
           }
         ]
@@ -86,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5,
-    "collapsed": true
+    "width": 255.5
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -207,12 +206,13 @@
   },
   "active": "bbbf307642b010bb",
   "lastOpenFiles": [
+    "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
+    "Article/AI感悟/从人月神话到君子不器：AI浪潮下程序员如何自处.md",
     "Article/AI技巧/当程序员当上了三个Agent的项目经理：AI自动接力实践.md",
     "LLM/2-Source/7-Deep Learning/4-Transformer/0-Transformer 前置概念回顾.md",
     "LLM/2-Source/7-Deep Learning/3-RNN/0-Embedding 与word2vec：模型如何理解一个词.md",
     "LLM/2-Source/7-Deep Learning/2-CNN/0-CNN 第一课：CV 任务为什么需要 CNN.md",
     "LLM/2-Source/7-Deep Learning/Deep Learning.canvas",
-    "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "LLM/2-Source/8-Agent/Edu_Agent/总结/基础内容.canvas",
     "LLM/2-Source/7-Deep Learning/4-Transformer/5-手搓 Mini-GPT.md",
     "LLM/2-Source/8-Agent/LangChain/LangChain.canvas",
@@ -252,8 +252,6 @@
     "LLM/2-Source/0-Git/2-Core Operations.md",
     "LLM/2-Source/0-Git/1-Git Basics.md",
     "LLM/2-Source/6-Machine Learning/Machine Learning.canvas",
-    "LLM/7-面试-面前必看/AI编程面试题.md",
-    "AI评测.md",
     "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "未命名",
     "Article/AI技巧",
