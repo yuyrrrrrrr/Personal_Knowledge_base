@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "8c3cbcc0cdcaed29",
+        "id": "6a5fd31e1d57cdd7",
         "type": "tabs",
         "children": [
           {
-            "id": "bbbf307642b010bb",
+            "id": "d58aaba3700dd09e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Article/AI感悟/从人月神话到君子不器：AI浪潮下程序员如何自处.md",
+                "file": "LLM/7-面试-面前必看/LLM工具调用面试题.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,19 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "从人月神话到君子不器：AI浪潮下程序员如何自处"
+              "title": "LLM工具调用面试题"
+            }
+          },
+          {
+            "id": "f3eaa869dde3db2b",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "LLM/4-Book/AI-Agents-in-Depth-zh-CN.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "AI-Agents-in-Depth-zh-CN"
             }
           }
         ]
@@ -86,7 +98,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5
+    "width": 255.5,
+    "collapsed": true
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -204,8 +217,11 @@
       "bases:新建数据库": false
     }
   },
-  "active": "bbbf307642b010bb",
+  "active": "d58aaba3700dd09e",
   "lastOpenFiles": [
+    "LLM/2-Source/8-Agent/Agent.canvas",
+    "LLM/4-Book/AI-Agents-in-Depth-zh-CN.pdf",
+    "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "Article/AI感悟/从人月神话到君子不器：AI浪潮下程序员如何自处.md",
     "Article/AI技巧/当程序员当上了三个Agent的项目经理：AI自动接力实践.md",
@@ -236,7 +252,6 @@
     "Article/AI感悟/AI 时代学习开源项目的正确姿势.md",
     "LLM/2-Source/8-Agent/Agent_learn/1-Agent = LLM + Harness.md",
     "LLM/7-面试-面前必看/Agent面试.md",
-    "LLM/2-Source/8-Agent/Agent.canvas",
     "LLM/2-Source/8-Agent/Agent_learn/Agentic-RL.md",
     "LLM/2-Source/7-Deep Learning/Minimind.canvas",
     "LLM/Karpathy_LLM_训练管线知识图谱.canvas",
@@ -258,8 +273,6 @@
     "Article/AI感悟",
     "Vibe Coding/method/06 Vibe Coding 代码质量保障.pdf",
     "Vibe Coding/method/05 Vibe Coding 效率提升技巧.pdf",
-    "Vibe Coding/method/04 Vibe Coding 幻觉和死循环处理.pdf",
-    "Vibe Coding/method/03 Vibe Coding 上下文管理技巧.pdf",
-    "Vibe Coding/method/02 Vibe Coding 对话工程技巧.pdf"
+    "Vibe Coding/method/04 Vibe Coding 幻觉和死循环处理.pdf"
   ]
 }
