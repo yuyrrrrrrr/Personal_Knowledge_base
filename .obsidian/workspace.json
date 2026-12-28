@@ -11,17 +11,17 @@
             "id": "d58aaba3700dd09e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "LLM/7-面试-面前必看/LLM工具调用面试题.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "业务与项目.canvas",
+                "viewState": {
+                  "x": 469.6426884211545,
+                  "y": -669.3412584670049,
+                  "zoom": -1.1476992908558237
+                }
               },
-              "icon": "lucide-file",
-              "title": "LLM工具调用面试题"
+              "icon": "lucide-layout-dashboard",
+              "title": "业务与项目"
             }
           },
           {
@@ -98,8 +98,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 255.5,
-    "collapsed": true
+    "width": 255.5
   },
   "right": {
     "id": "cffc2ac093d9b5b0",
@@ -219,8 +218,16 @@
   },
   "active": "d58aaba3700dd09e",
   "lastOpenFiles": [
+    "Life.md",
+    "LLM/2-Source/8-Agent/AI_Video_Agent.canvas",
+    "image/Pasted image 20261228110805.png",
+    "AI评测.md",
+    "image/Pasted image 20261227211236.png",
+    "image/Pasted image 20261227210741.png",
+    "AI使用法则.md",
     "LLM/2-Source/8-Agent/Agent.canvas",
     "LLM/4-Book/AI-Agents-in-Depth-zh-CN.pdf",
+    "LLM/7-面试-面前必看/LLM工具调用面试题.md",
     "LLM/4-Book/agentic-ai-guide-zh-v1.1.0.pdf",
     "LLM/2-Source/8-Agent/LangGraph/LangGraph.canvas",
     "Article/AI感悟/从人月神话到君子不器：AI浪潮下程序员如何自处.md",
@@ -241,9 +248,6 @@
     "image/Pasted image 20261223205850.png",
     "image/Pasted image 20261223205648.png",
     "image/Pasted image 20261223205259.png",
-    "image/Pasted image 20261223205202.png",
-    "image/Pasted image 20261223205051.png",
-    "image/Pasted image 20261223204628.png",
     "Article/AI技巧/大模型误删代码库：7分钟零报错，一次无声失控的复盘.md",
     "LLM/2-Source/8-Agent/Edu_Agent/总结",
     "LLM/2-Source/8-Agent/Edu_Agent",
@@ -263,11 +267,7 @@
     "LLM/2-Source/0-Git/6-Tools and Platforms.md",
     "LLM/2-Source/0-Git/学习总结.md",
     "LLM/2-Source/0-Git/5-Advanced Features.md",
-    "LLM/2-Source/0-Git/3-Branch Management.md",
-    "LLM/2-Source/0-Git/2-Core Operations.md",
-    "LLM/2-Source/0-Git/1-Git Basics.md",
     "LLM/2-Source/6-Machine Learning/Machine Learning.canvas",
-    "LLM/2-Source/7-Deep Learning/大模型微调实践.canvas",
     "未命名",
     "Article/AI技巧",
     "Article/AI感悟",

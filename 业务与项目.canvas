@@ -73,6 +73,16 @@
 			"height":60
 		},
 		{
+			"id":"10d94bc7e13ba2e9",
+			"type":"text",
+			"text":"评测中台",
+			"styleAttributes":{},
+			"x":40,
+			"y":140,
+			"width":260,
+			"height":60
+		},
+		{
 			"id":"95e151b755683bee",
 			"type":"text",
 			"text":"经营分析Agent",
@@ -89,16 +99,6 @@
 			"styleAttributes":{},
 			"x":440,
 			"y":-90,
-			"width":260,
-			"height":60
-		},
-		{
-			"id":"10d94bc7e13ba2e9",
-			"type":"text",
-			"text":"评测中台",
-			"styleAttributes":{},
-			"x":40,
-			"y":140,
 			"width":260,
 			"height":60
 		},
@@ -159,6 +159,16 @@
 			"styleAttributes":{},
 			"x":800,
 			"y":-110,
+			"width":260,
+			"height":60
+		},
+		{
+			"id":"821fceb5b240619d",
+			"type":"text",
+			"text":"任何领域一通百通的核心能力",
+			"styleAttributes":{},
+			"x":220,
+			"y":-1100,
 			"width":260,
 			"height":60
 		}
